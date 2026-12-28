@@ -2,7 +2,8 @@ import { Link } from "react-router-dom";
 import { MessageCircle, Phone } from "lucide-react";
 import { FaInstagram, FaFacebook } from "react-icons/fa";
 import { WHATSAPP_NUMBER } from "../config/appConfig";
-import logo from "../assets/logo-diamond.png";
+import logo from "../assets/logo-mark.svg";
+import wordmark from "../assets/wordmark.svg";
 
 const INSTAGRAM_URL = "https://www.instagram.com/facetvault/";
 const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61572045051162";
@@ -84,7 +85,7 @@ function Footer() {
   const displayPhone = formatPhone(WHATSAPP_NUMBER);
 
   return (
-    <footer className="relative mt-24 border-t border-white/[0.07] bg-[rgba(2,4,16,0.94)] backdrop-blur-xl">
+    <footer className="relative mt-24 border-t border-white/[0.07] bg-[rgba(13,27,42,0.94)] backdrop-blur-xl">
       {/* faint gold rule along the top */}
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amber-300/30 to-transparent" />
 
@@ -103,9 +104,7 @@ function Footer() {
                 alt="FacetVault"
                 className="h-9 w-9 shrink-0 object-contain"
               />
-              <span className="text-[1rem] font-semibold tracking-[0.26em] text-amber-300">
-                FACET VAULT
-              </span>
+              <img src={wordmark} alt="" className="block h-3 w-auto sm:h-3.5" />
             </Link>
 
             <p className="mt-5 max-w-sm text-[13px] leading-relaxed text-white/55">

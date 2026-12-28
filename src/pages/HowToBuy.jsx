@@ -196,7 +196,7 @@ export default function HowToBuy() {
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Link
               to="/collection"
-              className="inline-flex items-center justify-center rounded-2xl bg-amber-300 px-6 py-3 text-sm font-semibold text-[#09101c] shadow-sm transition duration-200 hover:brightness-105"
+              className="inline-flex items-center justify-center rounded-2xl bg-amber-300 px-6 py-3 text-sm font-semibold text-[#162B47] shadow-sm transition duration-200 hover:brightness-105"
             >
               Browse Collection
             </Link>

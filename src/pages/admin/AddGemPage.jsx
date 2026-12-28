@@ -40,7 +40,7 @@ function TextInput({
       min={min}
       step={step}
       disabled={disabled}
-      className="w-full rounded-2xl border border-white/8 bg-[#020617] px-3.5 py-2.5 text-sm text-white placeholder:text-white/26 outline-none transition-[border-color,background-color,box-shadow] duration-200 focus:border-amber-300/30 focus:bg-[#030a16] focus:shadow-[0_0_0_3px_rgba(251,191,36,0.05)] disabled:cursor-not-allowed disabled:opacity-50"
+      className="w-full rounded-2xl border border-white/8 bg-[#0D1B2A] px-3.5 py-2.5 text-sm text-white placeholder:text-white/26 outline-none transition-[border-color,background-color,box-shadow] duration-200 focus:border-amber-300/30 focus:bg-[#0D1B2A] focus:shadow-[0_0_0_3px_rgba(201,154,71,0.05)] disabled:cursor-not-allowed disabled:opacity-50"
     />
   );
 }
@@ -189,7 +189,7 @@ async function processImage(file) {
 
 function CompactToggle({ label, name, checked, onChange }) {
   return (
-    <label className="flex items-center justify-between gap-3 rounded-2xl border border-white/8 bg-[#020617] px-3.5 py-3 transition-colors duration-200 hover:border-white/12">
+    <label className="flex items-center justify-between gap-3 rounded-2xl border border-white/8 bg-[#0D1B2A] px-3.5 py-3 transition-colors duration-200 hover:border-white/12">
       <span className="text-sm text-white/88">{label}</span>
       <input
         type="checkbox"
@@ -399,7 +399,7 @@ export function GemFormPage({
     <div className="space-y-3 sm:space-y-4 lg:space-y-5">
       <Toast toast={toast} onClose={() => setToast(null)} />
 
-      <section className="rounded-[28px] border border-white/8 bg-[linear-gradient(180deg,rgba(7,18,36,0.76),rgba(4,12,26,0.74))] p-4 shadow-[0_18px_50px_rgba(0,0,0,0.2)] backdrop-blur-md sm:p-5">
+      <section className="rounded-[28px] border border-white/8 bg-[linear-gradient(180deg,rgba(22,43,71,0.76),rgba(17,35,56,0.74))] p-4 shadow-[0_18px_50px_rgba(0,0,0,0.2)] backdrop-blur-md sm:p-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div className="min-w-0">
             <p className="text-[10px] font-medium uppercase tracking-[0.28em] text-amber-300/72">
@@ -431,7 +431,7 @@ export function GemFormPage({
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="grid gap-4 xl:grid-cols-[1.2fr_0.8fr]">
           <div className="space-y-4">
-            <section className="rounded-[26px] border border-white/8 bg-[linear-gradient(180deg,rgba(2,6,23,0.95),rgba(4,12,26,0.96))] p-4 sm:p-4.5">
+            <section className="rounded-[26px] border border-white/8 bg-[linear-gradient(180deg,rgba(13,27,42,0.95),rgba(17,35,56,0.96))] p-4 sm:p-4.5">
               <div className="mb-3">
                 <h3 className="text-sm font-semibold text-white">Gem details</h3>
                 <p className="mt-1 text-xs text-white/42">
@@ -467,7 +467,7 @@ export function GemFormPage({
                     name="category"
                     value={formData.category}
                     onChange={handleChange}
-                    className="w-full rounded-2xl border border-white/8 bg-[#020617] px-3.5 py-2.5 text-sm text-white outline-none transition-[border-color,background-color,box-shadow] duration-200 focus:border-amber-300/30 focus:bg-[#030a16] focus:shadow-[0_0_0_3px_rgba(251,191,36,0.05)]"
+                    className="w-full rounded-2xl border border-white/8 bg-[#0D1B2A] px-3.5 py-2.5 text-sm text-white outline-none transition-[border-color,background-color,box-shadow] duration-200 focus:border-amber-300/30 focus:bg-[#0D1B2A] focus:shadow-[0_0_0_3px_rgba(201,154,71,0.05)]"
                   >
                     <option value="Gem">Gem</option>
                     <option value="Rough">Rough</option>
@@ -561,7 +561,7 @@ export function GemFormPage({
               </div>
             </section>
 
-            <section className="rounded-[26px] border border-white/8 bg-[linear-gradient(180deg,rgba(2,6,23,0.95),rgba(4,12,26,0.96))] p-4">
+            <section className="rounded-[26px] border border-white/8 bg-[linear-gradient(180deg,rgba(13,27,42,0.95),rgba(17,35,56,0.96))] p-4">
               <div className="mb-3">
                 <h3 className="text-sm font-semibold text-white">Notes</h3>
                 <p className="mt-1 text-xs text-white/42">
@@ -575,13 +575,13 @@ export function GemFormPage({
                 value={formData.notes}
                 onChange={handleChange}
                 placeholder="Add notes about this gem..."
-                className="w-full rounded-2xl border border-white/8 bg-[#020617] px-3.5 py-3 text-sm text-white placeholder:text-white/26 outline-none transition-[border-color,background-color,box-shadow] duration-200 focus:border-amber-300/30 focus:bg-[#030a16] focus:shadow-[0_0_0_3px_rgba(251,191,36,0.05)]"
+                className="w-full rounded-2xl border border-white/8 bg-[#0D1B2A] px-3.5 py-3 text-sm text-white placeholder:text-white/26 outline-none transition-[border-color,background-color,box-shadow] duration-200 focus:border-amber-300/30 focus:bg-[#0D1B2A] focus:shadow-[0_0_0_3px_rgba(201,154,71,0.05)]"
               />
             </section>
           </div>
 
           <div className="space-y-4 xl:sticky xl:top-24 xl:self-start">
-            <section className="rounded-[26px] border border-white/8 bg-[linear-gradient(180deg,rgba(2,6,23,0.95),rgba(4,12,26,0.96))] p-4">
+            <section className="rounded-[26px] border border-white/8 bg-[linear-gradient(180deg,rgba(13,27,42,0.95),rgba(17,35,56,0.96))] p-4">
               <div className="mb-3">
                 <h3 className="text-sm font-semibold text-white">Image</h3>
                 <p className="mt-1 text-xs text-white/42">
@@ -591,7 +591,7 @@ export function GemFormPage({
                 </p>
               </div>
 
-              <div className="overflow-hidden rounded-2xl border border-white/8 bg-[#020617]">
+              <div className="overflow-hidden rounded-2xl border border-white/8 bg-[#0D1B2A]">
                 {previewUrl ? (
                   <img
                     src={previewUrl}
@@ -615,7 +615,7 @@ export function GemFormPage({
                     accept="image/*"
                     onChange={handleFileChange}
                     disabled={saving}
-                    className="block w-full text-sm text-white/42 file:mr-3 file:rounded-2xl file:border-0 file:bg-amber-300 file:px-3.5 file:py-2.5 file:text-sm file:font-semibold file:text-[#09101c] hover:file:brightness-105"
+                    className="block w-full text-sm text-white/42 file:mr-3 file:rounded-2xl file:border-0 file:bg-amber-300 file:px-3.5 file:py-2.5 file:text-sm file:font-semibold file:text-[#162B47] hover:file:brightness-105"
                   />
                 </label>
 
@@ -632,7 +632,7 @@ export function GemFormPage({
               </div>
             </section>
 
-            <section className="rounded-[26px] border border-white/8 bg-[linear-gradient(180deg,rgba(2,6,23,0.95),rgba(4,12,26,0.96))] p-4">
+            <section className="rounded-[26px] border border-white/8 bg-[linear-gradient(180deg,rgba(13,27,42,0.95),rgba(17,35,56,0.96))] p-4">
               <div className="mb-3">
                 <h3 className="text-sm font-semibold text-white">Video</h3>
                 <p className="mt-1 text-xs text-white/42">
@@ -642,7 +642,7 @@ export function GemFormPage({
 
               {/* existing video preview (edit mode) */}
               {isEditMode && initialData?.videoUrl && !videoFile && (
-                <div className="mb-3 overflow-hidden rounded-2xl border border-white/8 bg-[#020617]">
+                <div className="mb-3 overflow-hidden rounded-2xl border border-white/8 bg-[#0D1B2A]">
                   <video
                     src={initialData.videoUrl}
                     className="aspect-[4/3] w-full object-cover"
@@ -656,7 +656,7 @@ export function GemFormPage({
 
               {/* new video preview */}
               {videoFile && (
-                <div className="mb-3 overflow-hidden rounded-2xl border border-amber-300/20 bg-[#020617]">
+                <div className="mb-3 overflow-hidden rounded-2xl border border-amber-300/20 bg-[#0D1B2A]">
                   <video
                     src={URL.createObjectURL(videoFile)}
                     className="aspect-[4/3] w-full object-cover"
@@ -681,7 +681,7 @@ export function GemFormPage({
                       if (e.target.files?.[0]) setVideoFile(e.target.files[0]);
                     }}
                     disabled={saving}
-                    className="block w-full text-sm text-white/42 file:mr-3 file:rounded-2xl file:border-0 file:bg-amber-300 file:px-3.5 file:py-2.5 file:text-sm file:font-semibold file:text-[#09101c] hover:file:brightness-105"
+                    className="block w-full text-sm text-white/42 file:mr-3 file:rounded-2xl file:border-0 file:bg-amber-300 file:px-3.5 file:py-2.5 file:text-sm file:font-semibold file:text-[#162B47] hover:file:brightness-105"
                   />
                 </label>
 
@@ -698,7 +698,7 @@ export function GemFormPage({
               </div>
             </section>
 
-            <section className="rounded-[26px] border border-white/8 bg-[linear-gradient(180deg,rgba(2,6,23,0.95),rgba(4,12,26,0.96))] p-4">
+            <section className="rounded-[26px] border border-white/8 bg-[linear-gradient(180deg,rgba(13,27,42,0.95),rgba(17,35,56,0.96))] p-4">
               <div className="mb-3">
                 <h3 className="text-sm font-semibold text-white">Status</h3>
               </div>
@@ -731,12 +731,12 @@ export function GemFormPage({
               </div>
             </section>
 
-            <div className="rounded-[26px] border border-white/8 bg-[linear-gradient(180deg,rgba(2,6,23,0.95),rgba(4,12,26,0.96))] p-4">
+            <div className="rounded-[26px] border border-white/8 bg-[linear-gradient(180deg,rgba(13,27,42,0.95),rgba(17,35,56,0.96))] p-4">
               <div className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-1">
                 <button
                   type="submit"
                   disabled={saving}
-                  className="w-full rounded-2xl bg-amber-300 px-5 py-3 text-sm font-semibold text-[#09101c] transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="w-full rounded-2xl bg-amber-300 px-5 py-3 text-sm font-semibold text-[#162B47] transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {saving
                     ? "Saving..."

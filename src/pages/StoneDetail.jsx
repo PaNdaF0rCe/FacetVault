@@ -83,7 +83,7 @@ function RelatedCard({ stone, campaign }) {
       to={`/stone/${stone.id}`}
       className="lux-card-elevated group block overflow-hidden"
     >
-      <div className="relative aspect-[4/3] overflow-hidden bg-[#04101f]">
+      <div className="relative aspect-[4/3] overflow-hidden bg-[#112338]">
         {(() => {
           const relSrc =
             stone.mediumUrl || stone.thumbnailUrl || stone.imageUrl;
@@ -400,7 +400,7 @@ export default function StoneDetail() {
           onClick={() => setVideoOpen(false)}
         >
           <div
-            className="relative w-full max-w-2xl rounded-[24px] overflow-hidden bg-[#020617] shadow-[0_24px_80px_rgba(0,0,0,0.6)]"
+            className="relative w-full max-w-2xl rounded-[24px] overflow-hidden bg-[#0D1B2A] shadow-[0_24px_80px_rgba(0,0,0,0.6)]"
             onClick={(e) => e.stopPropagation()}
           >
             <video
@@ -443,7 +443,7 @@ export default function StoneDetail() {
 
             return (
               <div>
-                <div className="relative overflow-hidden rounded-[32px] border border-white/8 bg-[#04101f] shadow-[0_22px_50px_rgba(0,0,0,0.18)]">
+                <div className="relative overflow-hidden rounded-[32px] border border-white/8 bg-[#112338] shadow-[0_22px_50px_rgba(0,0,0,0.18)]">
                   <img
                     src={currentSrc}
                     sizes="(max-width: 1024px) 100vw, 56vw"
@@ -749,7 +749,7 @@ export default function StoneDetail() {
                       to={`/stone/${item.id}`}
                       className="group shrink-0 w-[130px] sm:w-[150px]"
                     >
-                      <div className="overflow-hidden rounded-[16px] border border-white/8 bg-[#04101f] aspect-square">
+                      <div className="overflow-hidden rounded-[16px] border border-white/8 bg-[#112338] aspect-square">
                         {imgSrc ? (
                           <img
                             src={imgSrc}

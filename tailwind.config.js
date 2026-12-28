@@ -6,29 +6,50 @@ export default {
   ],
   theme: {
     extend: {
+      // Every whole-percent step, so classes like border-white/8 compile
+      opacity: Object.fromEntries(Array.from({ length: 101 }, (_, n) => [n, String(n / 100)])),
+      // Navy & Gold palette: navy #0D1B2A, ocean #1B365D,
+      // antique gold #C99A47, champagne #E6C17A, ivory #F5EBDD
       colors: {
-        obsidian: {
-          900: "#020617",
-          800: "#04101f",
-          700: "#0a1422",
-          600: "#0f1a2e",
+        // `white` and `amber` are remapped so existing utilities follow the palette
+        white: "#F5EBDD",
+        amber: {
+          50: "#FCF7EE",
+          100: "#F8EBD0",
+          200: "#F0D9A8",
+          300: "#E6C17A", // champagne gold
+          400: "#C99A47", // antique gold
+          500: "#B08436",
+          600: "#8F6A2A",
+          700: "#6E511F",
+          800: "#4D3915",
+          900: "#33260E",
         },
         champagne: {
-          50: "#fff8e1",
-          100: "#fceabb",
-          200: "#f7d488",
-          300: "#fbbf24",
-          400: "#e7a812",
-          500: "#d4a017",
-          600: "#a8800f",
+          50: "#FCF7EE",
+          100: "#F8EBD0",
+          200: "#F0D9A8",
+          300: "#E6C17A", // champagne gold
+          400: "#C99A47", // antique gold
+          500: "#B08436",
+          600: "#8F6A2A",
+          700: "#6E511F",
+          800: "#4D3915",
+          900: "#33260E",
+        },
+        obsidian: {
+          900: "#0D1B2A",
+          800: "#112338",
+          700: "#162B47",
+          600: "#1B365D",
         },
         sapphire: {
-          400: "#4f87ff",
-          500: "#3b6ed8",
-          600: "#1f4aa8",
-          700: "#0f2a64",
+          400: "#E6C17A",
+          500: "#2A4A75",
+          600: "#1B365D",
+          700: "#152A48",
         },
-        ivory: "#f8f5ee",
+        ivory: "#F5EBDD",
       },
       fontFamily: {
         sans: [
@@ -56,18 +77,18 @@ export default {
         "lux-elevated": "0 22px 58px rgba(0,0,0,0.32)",
         "lux-hero": "0 30px 80px rgba(0,0,0,0.42)",
         "lux-glow":
-          "0 10px 30px rgba(251,191,36,0.18), 0 0 0 1px rgba(251,191,36,0.18)",
-        "lux-ring": "0 0 0 3px rgba(251,191,36,0.12)",
+          "0 10px 30px rgba(201,154,71,0.18), 0 0 0 1px rgba(201,154,71,0.18)",
+        "lux-ring": "0 0 0 3px rgba(201,154,71,0.12)",
       },
       backgroundImage: {
         "lux-radial":
-          "radial-gradient(circle at 20% 10%, rgba(251,191,36,0.05), transparent 42%), radial-gradient(circle at 80% 90%, rgba(59,130,246,0.06), transparent 52%)",
+          "radial-gradient(circle at 20% 10%, rgba(201,154,71,0.05), transparent 42%), radial-gradient(circle at 80% 90%, rgba(27,54,93,0.55), transparent 52%)",
         "lux-gold":
-          "linear-gradient(135deg, #fbe488 0%, #fbbf24 45%, #d4a017 100%)",
+          "linear-gradient(135deg, #F0D9A8 0%, #E6C17A 45%, #C99A47 100%)",
         "lux-rule":
-          "linear-gradient(to right, transparent, rgba(251,191,36,0.45), transparent)",
+          "linear-gradient(to right, transparent, rgba(201,154,71,0.45), transparent)",
         "lux-card":
-          "linear-gradient(180deg, rgba(10,18,32,0.78), rgba(4,11,22,0.92))",
+          "linear-gradient(180deg, rgba(22,43,71,0.78), rgba(17,35,56,0.92))",
       },
       keyframes: {
         "lux-shimmer": {

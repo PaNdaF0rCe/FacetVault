@@ -29,7 +29,7 @@ function Toast({ toast, onClose }) {
             ? "border-emerald-300/22 bg-emerald-500/[0.10] text-emerald-50"
             : isError
             ? "border-rose-300/22 bg-rose-500/[0.10] text-rose-50"
-            : "border-white/10 bg-[rgba(8,14,26,0.92)] text-white"
+            : "border-white/10 bg-[rgba(22,43,71,0.92)] text-white"
         }`}
       >
         <span

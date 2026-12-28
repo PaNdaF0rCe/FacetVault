@@ -80,11 +80,11 @@ function Login() {
     <div className="relative flex min-h-[calc(100vh-2rem)] items-center justify-center overflow-x-hidden px-4 py-6 sm:px-6 sm:py-10">
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute left-1/2 top-[-120px] h-[320px] w-[320px] -translate-x-1/2 rounded-full bg-amber-400/8 blur-3xl" />
-        <div className="absolute bottom-[-80px] right-[-60px] h-[240px] w-[240px] rounded-full bg-blue-500/10 blur-3xl" />
+        <div className="absolute bottom-[-80px] right-[-60px] h-[240px] w-[240px] rounded-full bg-sapphire-600/40 blur-3xl" />
       </div>
 
       <div className="relative w-full max-w-md">
-        <div className="rounded-[28px] border border-white/10 bg-[linear-gradient(180deg,rgba(5,12,24,0.94),rgba(4,10,20,0.88))] p-5 shadow-[0_24px_70px_rgba(0,0,0,0.34)] backdrop-blur sm:p-7">
+        <div className="rounded-[28px] border border-white/10 bg-[linear-gradient(180deg,rgba(17,35,56,0.94),rgba(17,35,56,0.88))] p-5 shadow-[0_24px_70px_rgba(0,0,0,0.34)] backdrop-blur sm:p-7">
           <div className="mb-7 text-center sm:mb-8">
             <p className="lux-eyebrow text-[10px]">FacetVault</p>
             <h1 className="lux-display mt-3 text-[1.85rem] text-white sm:text-[2.2rem]">

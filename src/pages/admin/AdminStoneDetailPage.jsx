@@ -45,7 +45,7 @@ function ReadinessPanel({ gem }) {
     : "border-red-300/22 bg-red-300/6 text-red-300/85";
 
   return (
-    <section className="rounded-[26px] border border-white/8 bg-[linear-gradient(180deg,rgba(2,6,23,0.95),rgba(4,12,26,0.96))] p-4">
+    <section className="rounded-[26px] border border-white/8 bg-[linear-gradient(180deg,rgba(13,27,42,0.95),rgba(17,35,56,0.96))] p-4">
       <div className="flex items-center justify-between gap-3">
         <h3 className="text-sm font-semibold text-white">Promotion Readiness</h3>
         <span className={`rounded-full border px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] ${pillCls}`}>
@@ -124,7 +124,7 @@ function formatDate(value) {
 
 function DetailField({ label, value, accent = false }) {
   return (
-    <div className="rounded-2xl border border-white/8 bg-[#020617]/72 p-3">
+    <div className="rounded-2xl border border-white/8 bg-[#0D1B2A]/72 p-3">
       <p className="text-[10px] uppercase tracking-[0.18em] text-white/36">
         {label}
       </p>
@@ -347,7 +347,7 @@ function AdminStoneDetailPage() {
     return (
       <div className="space-y-3">
         <Toast toast={toast} onClose={() => setToast(null)} />
-        <section className="rounded-[28px] border border-white/8 bg-[linear-gradient(180deg,rgba(7,18,36,0.76),rgba(4,12,26,0.74))] p-5">
+        <section className="rounded-[28px] border border-white/8 bg-[linear-gradient(180deg,rgba(22,43,71,0.76),rgba(17,35,56,0.74))] p-5">
           <div className="h-6 w-48 rounded bg-white/[0.05]" />
           <div className="mt-3 h-4 w-32 rounded bg-white/[0.05]" />
         </section>
@@ -363,7 +363,7 @@ function AdminStoneDetailPage() {
     return (
       <div className="space-y-3">
         <Toast toast={toast} onClose={() => setToast(null)} />
-        <section className="rounded-[28px] border border-white/8 bg-[linear-gradient(180deg,rgba(2,6,23,0.96),rgba(4,12,26,0.97))] p-6 text-center">
+        <section className="rounded-[28px] border border-white/8 bg-[linear-gradient(180deg,rgba(13,27,42,0.96),rgba(17,35,56,0.97))] p-6 text-center">
           <p className="text-sm uppercase tracking-[0.2em] text-red-400/80">
             Detail unavailable
           </p>
@@ -382,7 +382,7 @@ function AdminStoneDetailPage() {
     <div className="space-y-3 sm:space-y-4 lg:space-y-5">
       <Toast toast={toast} onClose={() => setToast(null)} />
 
-      <section className="rounded-[28px] border border-white/8 bg-[linear-gradient(180deg,rgba(7,18,36,0.76),rgba(4,12,26,0.74))] p-4 shadow-[0_18px_50px_rgba(0,0,0,0.2)] backdrop-blur-md sm:p-5">
+      <section className="rounded-[28px] border border-white/8 bg-[linear-gradient(180deg,rgba(22,43,71,0.76),rgba(17,35,56,0.74))] p-4 shadow-[0_18px_50px_rgba(0,0,0,0.2)] backdrop-blur-md sm:p-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div className="min-w-0">
             <p className="text-[10px] uppercase tracking-[0.28em] text-amber-300/72">
@@ -395,17 +395,17 @@ function AdminStoneDetailPage() {
 
             <div className="mt-3 flex flex-wrap gap-2">
               {gem.isForSale && (
-                <span className="rounded-full bg-emerald-300 px-2.5 py-1 text-xs font-medium text-[#09101c]">
+                <span className="rounded-full bg-emerald-300 px-2.5 py-1 text-xs font-medium text-[#162B47]">
                   For Sale
                 </span>
               )}
               {gem.isFeatured && (
-                <span className="rounded-full bg-amber-300 px-2.5 py-1 text-xs font-medium text-[#09101c]">
+                <span className="rounded-full bg-amber-300 px-2.5 py-1 text-xs font-medium text-[#162B47]">
                   Featured
                 </span>
               )}
               {gem.isCollectorPiece && (
-                <span className="rounded-full bg-purple-300 px-2.5 py-1 text-xs font-medium text-[#09101c]">
+                <span className="rounded-full bg-purple-300 px-2.5 py-1 text-xs font-medium text-[#162B47]">
                   Collector
                 </span>
               )}
@@ -429,7 +429,7 @@ function AdminStoneDetailPage() {
 
       <div className="grid gap-4 xl:grid-cols-[0.92fr_1.08fr]">
         <div className="space-y-4 xl:sticky xl:top-24 xl:self-start">
-          <div className="overflow-hidden rounded-[28px] border border-white/8 bg-[#04101f] shadow-[0_14px_40px_rgba(0,0,0,0.24)]">
+          <div className="overflow-hidden rounded-[28px] border border-white/8 bg-[#112338] shadow-[0_14px_40px_rgba(0,0,0,0.24)]">
             {gem.imageUrl ? (
               <img
                 src={gem.imageUrl}
@@ -443,7 +443,7 @@ function AdminStoneDetailPage() {
             )}
           </div>
 
-          <section className="rounded-[26px] border border-white/8 bg-[linear-gradient(180deg,rgba(2,6,23,0.95),rgba(4,12,26,0.96))] p-4">
+          <section className="rounded-[26px] border border-white/8 bg-[linear-gradient(180deg,rgba(13,27,42,0.95),rgba(17,35,56,0.96))] p-4">
             <div className="flex items-center justify-between gap-3">
               <h3 className="text-sm font-semibold text-white">
                 Commercial Summary
@@ -483,7 +483,7 @@ function AdminStoneDetailPage() {
         </div>
 
         <div className="space-y-4">
-          <section className="rounded-[26px] border border-white/8 bg-[linear-gradient(180deg,rgba(2,6,23,0.95),rgba(4,12,26,0.96))] p-4">
+          <section className="rounded-[26px] border border-white/8 bg-[linear-gradient(180deg,rgba(13,27,42,0.95),rgba(17,35,56,0.96))] p-4">
             <div className="flex items-center justify-between gap-3">
               <h3 className="text-sm font-semibold text-white">Stone Details</h3>
               <span className="text-[10px] uppercase tracking-[0.16em] text-white/32">
@@ -501,7 +501,7 @@ function AdminStoneDetailPage() {
             </div>
           </section>
 
-          <section className="rounded-[26px] border border-white/8 bg-[linear-gradient(180deg,rgba(2,6,23,0.95),rgba(4,12,26,0.96))] p-4">
+          <section className="rounded-[26px] border border-white/8 bg-[linear-gradient(180deg,rgba(13,27,42,0.95),rgba(17,35,56,0.96))] p-4">
             <div className="flex items-center justify-between gap-3">
               <h3 className="text-sm font-semibold text-white">Timeline</h3>
               <span className="text-[10px] uppercase tracking-[0.16em] text-white/32">
@@ -520,7 +520,7 @@ function AdminStoneDetailPage() {
 
           <ReadinessPanel gem={gem} />
 
-          <section className="rounded-[26px] border border-white/8 bg-[linear-gradient(180deg,rgba(2,6,23,0.95),rgba(4,12,26,0.96))] p-4">
+          <section className="rounded-[26px] border border-white/8 bg-[linear-gradient(180deg,rgba(13,27,42,0.95),rgba(17,35,56,0.96))] p-4">
             <div className="flex items-center justify-between gap-3">
               <h3 className="text-sm font-semibold text-white">Notes</h3>
               <span className="text-[10px] uppercase tracking-[0.16em] text-white/32">
@@ -528,12 +528,12 @@ function AdminStoneDetailPage() {
               </span>
             </div>
 
-            <div className="mt-3 rounded-2xl border border-white/8 bg-[#020617] p-3.5 text-sm leading-6 text-white/68">
+            <div className="mt-3 rounded-2xl border border-white/8 bg-[#0D1B2A] p-3.5 text-sm leading-6 text-white/68">
               {gem.notes || "No notes added"}
             </div>
           </section>
 
-          <section className="rounded-[26px] border border-white/8 bg-[linear-gradient(180deg,rgba(2,6,23,0.95),rgba(4,12,26,0.96))] p-4">
+          <section className="rounded-[26px] border border-white/8 bg-[linear-gradient(180deg,rgba(13,27,42,0.95),rgba(17,35,56,0.96))] p-4">
             <div className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-4">
               <button
                 type="button"
@@ -618,7 +618,7 @@ function AdminStoneDetailPage() {
       </div>
       {showSoldModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-4 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-[28px] border border-white/10 bg-[linear-gradient(180deg,rgba(5,12,24,0.97),rgba(4,10,20,0.95))] p-6 shadow-[0_24px_70px_rgba(0,0,0,0.5)]">
+          <div className="w-full max-w-md rounded-[28px] border border-white/10 bg-[linear-gradient(180deg,rgba(17,35,56,0.97),rgba(17,35,56,0.95))] p-6 shadow-[0_24px_70px_rgba(0,0,0,0.5)]">
             <p className="text-[10px] uppercase tracking-[0.28em] text-amber-300/72">
               Sale record
             </p>
@@ -637,7 +637,7 @@ function AdminStoneDetailPage() {
                   placeholder="e.g. Priya Mendis"
                   value={buyerName}
                   onChange={(e) => setBuyerName(e.target.value)}
-                  className="w-full rounded-2xl border border-white/8 bg-[#020617] px-3.5 py-2.5 text-sm text-white placeholder:text-white/26 outline-none transition-[border-color,background-color,box-shadow] duration-200 focus:border-amber-300/30 focus:bg-[#030a16] focus:shadow-[0_0_0_3px_rgba(251,191,36,0.05)]"
+                  className="w-full rounded-2xl border border-white/8 bg-[#0D1B2A] px-3.5 py-2.5 text-sm text-white placeholder:text-white/26 outline-none transition-[border-color,background-color,box-shadow] duration-200 focus:border-amber-300/30 focus:bg-[#0D1B2A] focus:shadow-[0_0_0_3px_rgba(201,154,71,0.05)]"
                 />
               </div>
 
@@ -650,7 +650,7 @@ function AdminStoneDetailPage() {
                   placeholder="e.g. 125000"
                   value={sellingPrice}
                   onChange={(e) => setSellingPrice(e.target.value)}
-                  className="w-full rounded-2xl border border-white/8 bg-[#020617] px-3.5 py-2.5 text-sm text-white placeholder:text-white/26 outline-none transition-[border-color,background-color,box-shadow] duration-200 focus:border-amber-300/30 focus:bg-[#030a16] focus:shadow-[0_0_0_3px_rgba(251,191,36,0.05)]"
+                  className="w-full rounded-2xl border border-white/8 bg-[#0D1B2A] px-3.5 py-2.5 text-sm text-white placeholder:text-white/26 outline-none transition-[border-color,background-color,box-shadow] duration-200 focus:border-amber-300/30 focus:bg-[#0D1B2A] focus:shadow-[0_0_0_3px_rgba(201,154,71,0.05)]"
                 />
               </div>
 
@@ -663,7 +663,7 @@ function AdminStoneDetailPage() {
                   placeholder="e.g. 2000"
                   value={expenses}
                   onChange={(e) => setExpenses(e.target.value)}
-                  className="w-full rounded-2xl border border-white/8 bg-[#020617] px-3.5 py-2.5 text-sm text-white placeholder:text-white/26 outline-none transition-[border-color,background-color,box-shadow] duration-200 focus:border-amber-300/30 focus:bg-[#030a16] focus:shadow-[0_0_0_3px_rgba(251,191,36,0.05)]"
+                  className="w-full rounded-2xl border border-white/8 bg-[#0D1B2A] px-3.5 py-2.5 text-sm text-white placeholder:text-white/26 outline-none transition-[border-color,background-color,box-shadow] duration-200 focus:border-amber-300/30 focus:bg-[#0D1B2A] focus:shadow-[0_0_0_3px_rgba(201,154,71,0.05)]"
                 />
               </div>
 
@@ -676,7 +676,7 @@ function AdminStoneDetailPage() {
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   rows={3}
-                  className="w-full rounded-2xl border border-white/8 bg-[#020617] px-3.5 py-2.5 text-sm text-white placeholder:text-white/26 outline-none transition-[border-color,background-color,box-shadow] duration-200 focus:border-amber-300/30 focus:bg-[#030a16] focus:shadow-[0_0_0_3px_rgba(251,191,36,0.05)] resize-none"
+                  className="w-full rounded-2xl border border-white/8 bg-[#0D1B2A] px-3.5 py-2.5 text-sm text-white placeholder:text-white/26 outline-none transition-[border-color,background-color,box-shadow] duration-200 focus:border-amber-300/30 focus:bg-[#0D1B2A] focus:shadow-[0_0_0_3px_rgba(201,154,71,0.05)] resize-none"
                 />
               </div>
             </div>

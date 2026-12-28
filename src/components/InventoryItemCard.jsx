@@ -85,11 +85,11 @@ function CardBody({ item }) {
   return (
     <>
       {/* image */}
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#030d1a]">
+      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#0D1B2A]">
         <CardImage item={item} />
 
         {/* bottom fade — blends studio photo backgrounds into the dark card */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[rgba(4,11,22,0.72)] to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[rgba(17,35,56,0.72)] to-transparent" />
 
         {/* status badges — top left */}
         <div className="absolute left-2.5 top-2.5 flex max-w-[78%] flex-wrap gap-1">
@@ -97,15 +97,15 @@ function CardBody({ item }) {
             <StatusBadge className="bg-red-500 text-white">Sold</StatusBadge>
           ) : (
             <>
-              {item.isForSale  && <StatusBadge className="bg-emerald-300 text-[#09101c]">For Sale</StatusBadge>}
-              {item.isFeatured && <StatusBadge className="bg-amber-300 text-[#09101c]">Featured</StatusBadge>}
+              {item.isForSale  && <StatusBadge className="bg-emerald-300 text-[#162B47]">For Sale</StatusBadge>}
+              {item.isFeatured && <StatusBadge className="bg-amber-300 text-[#162B47]">Featured</StatusBadge>}
             </>
           )}
         </div>
 
         {/* carat — top right */}
         {caratText && (
-          <div className="absolute right-2.5 top-2.5 rounded-full border border-amber-300/18 bg-[rgba(9,16,28,0.82)] px-2 py-1 text-[10px] font-medium text-amber-300 backdrop-blur">
+          <div className="absolute right-2.5 top-2.5 rounded-full border border-amber-300/18 bg-[rgba(22,43,71,0.82)] px-2 py-1 text-[10px] font-medium text-amber-300 backdrop-blur">
             {caratText}
           </div>
         )}

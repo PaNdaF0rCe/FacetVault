@@ -340,7 +340,7 @@ function DraftCard({ draft, onApprove, onReject, showToast }) {
   const hasObjectives = draft.objective || draft.targetBuyer || draft.ctaStrength;
 
   return (
-    <div className="overflow-hidden rounded-3xl border border-white/8 bg-[linear-gradient(180deg,rgba(4,10,22,0.97),rgba(2,6,18,0.99))] shadow-lux-elevated">
+    <div className="overflow-hidden rounded-3xl border border-white/8 bg-[linear-gradient(180deg,rgba(17,35,56,0.97),rgba(13,27,42,0.99))] shadow-lux-elevated">
       {/* post image area */}
       {(() => {
         // Full-screen building spinner (when no image exists yet — e.g. quiz or first Use This Stone)

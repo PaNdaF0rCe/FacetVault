@@ -27,7 +27,7 @@ function SelectField({ label, value, onChange, options }) {
         <select
           value={value}
           onChange={onChange}
-          className="w-full appearance-none rounded-full border border-white/10 bg-[rgba(2,6,23,0.85)] px-4 py-2.5 pr-10 text-sm text-white outline-none transition-[border-color,background-color,box-shadow] duration-200 hover:border-white/15 focus:border-amber-300/45 focus:bg-[#030a16] focus:shadow-[0_0_0_3px_rgba(251,191,36,0.10)]"
+          className="w-full appearance-none rounded-full border border-white/10 bg-[rgba(13,27,42,0.85)] px-4 py-2.5 pr-10 text-sm text-white outline-none transition-[border-color,background-color,box-shadow] duration-200 hover:border-white/15 focus:border-amber-300/45 focus:bg-[#0D1B2A] focus:shadow-[0_0_0_3px_rgba(201,154,71,0.10)]"
         >
           {options.map((option) => (
             <option key={option.value || "all"} value={option.value}>
@@ -46,7 +46,7 @@ function SelectField({ label, value, onChange, options }) {
 
 function MobileSummary({ totalItems, shownCount }) {
   return (
-    <div className="flex items-center justify-between rounded-2xl border border-white/8 bg-[#020617]/82 px-3.5 py-3">
+    <div className="flex items-center justify-between rounded-2xl border border-white/8 bg-[#0D1B2A]/82 px-3.5 py-3">
       <div>
         <p className="text-sm font-semibold text-white">Refine collection</p>
         <p className="mt-0.5 text-xs text-white/42">
@@ -108,7 +108,7 @@ function FilterBar({
                 value={filters.search || ""}
                 onChange={(e) => updateField("search", e.target.value)}
                 placeholder="Search name, stone type, code..."
-                className="w-full rounded-full border border-white/10 bg-[rgba(2,6,23,0.85)] px-4 py-2.5 pl-10 text-sm text-white placeholder:text-white/30 outline-none transition-[border-color,background-color,box-shadow] duration-200 hover:border-white/15 focus:border-amber-300/45 focus:bg-[#030a16] focus:shadow-[0_0_0_3px_rgba(251,191,36,0.10)]"
+                className="w-full rounded-full border border-white/10 bg-[rgba(13,27,42,0.85)] px-4 py-2.5 pl-10 text-sm text-white placeholder:text-white/30 outline-none transition-[border-color,background-color,box-shadow] duration-200 hover:border-white/15 focus:border-amber-300/45 focus:bg-[#0D1B2A] focus:shadow-[0_0_0_3px_rgba(201,154,71,0.10)]"
               />
             </div>
           </div>
@@ -128,7 +128,7 @@ function FilterBar({
           />
 
           <div className="flex items-center gap-2">
-            <div className="hidden rounded-2xl border border-white/8 bg-[#020617]/82 px-3.5 py-2.5 lg:block">
+            <div className="hidden rounded-2xl border border-white/8 bg-[#0D1B2A]/82 px-3.5 py-2.5 lg:block">
               <p className="text-[10px] uppercase tracking-[0.18em] text-white/34">
                 Showing
               </p>
@@ -159,7 +159,7 @@ function FilterBar({
                 value={filters.search || ""}
                 onChange={(e) => updateField("search", e.target.value)}
                 placeholder="Search collection..."
-                className="w-full rounded-full border border-white/10 bg-[rgba(2,6,23,0.85)] px-4 py-2.5 pl-10 text-sm text-white placeholder:text-white/30 outline-none transition-[border-color,background-color,box-shadow] duration-200 hover:border-white/15 focus:border-amber-300/45 focus:bg-[#030a16] focus:shadow-[0_0_0_3px_rgba(251,191,36,0.10)]"
+                className="w-full rounded-full border border-white/10 bg-[rgba(13,27,42,0.85)] px-4 py-2.5 pl-10 text-sm text-white placeholder:text-white/30 outline-none transition-[border-color,background-color,box-shadow] duration-200 hover:border-white/15 focus:border-amber-300/45 focus:bg-[#0D1B2A] focus:shadow-[0_0_0_3px_rgba(201,154,71,0.10)]"
               />
             </div>
 
@@ -171,7 +171,7 @@ function FilterBar({
               <SlidersHorizontal size={15} strokeWidth={1.6} />
               Filters
               {activeFiltersCount > 0 && (
-                <span className="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-amber-300 px-1.5 text-[10px] font-semibold text-[#09101c]">
+                <span className="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-amber-300 px-1.5 text-[10px] font-semibold text-[#162B47]">
                   {activeFiltersCount}
                 </span>
               )}
@@ -181,7 +181,7 @@ function FilterBar({
           <MobileSummary totalItems={totalItems} shownCount={totalCount} />
 
           {mobileOpen && (
-            <div className="rounded-[22px] border border-white/8 bg-[#020617]/76 p-3.5">
+            <div className="rounded-[22px] border border-white/8 bg-[#0D1B2A]/76 p-3.5">
               <div className="mb-3 flex items-center justify-between">
                 <p className="text-sm font-semibold text-white">Filter options</p>
                 <button

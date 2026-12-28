@@ -263,7 +263,7 @@ function LeadCard({ lead, onStatusChange }) {
           <select
             value={status}
             onChange={(e) => onStatusChange(lead.id, e.target.value)}
-            className="w-full rounded-xl border border-white/10 bg-[#07111f] px-4 py-3 text-sm text-white outline-none focus:border-amber-300/25"
+            className="w-full rounded-xl border border-white/10 bg-[#162B47] px-4 py-3 text-sm text-white outline-none focus:border-amber-300/25"
           >
             {STATUS_OPTIONS.map((option) => (
               <option key={option} value={option}>
@@ -437,7 +437,7 @@ export default function LeadsDashboard() {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="rounded-xl border border-white/10 bg-[#07111f] px-4 py-3 text-sm text-white outline-none"
+              className="rounded-xl border border-white/10 bg-[#162B47] px-4 py-3 text-sm text-white outline-none"
             >
               <option value="all">All Statuses</option>
               {STATUS_OPTIONS.map((s) => (
@@ -448,7 +448,7 @@ export default function LeadsDashboard() {
             <select
               value={scoreFilter}
               onChange={(e) => setScoreFilter(e.target.value)}
-              className="rounded-xl border border-white/10 bg-[#07111f] px-4 py-3 text-sm text-white outline-none"
+              className="rounded-xl border border-white/10 bg-[#162B47] px-4 py-3 text-sm text-white outline-none"
             >
               <option value="all">All Scores</option>
               <option value="hot">Hot</option>
@@ -459,7 +459,7 @@ export default function LeadsDashboard() {
             <select
               value={intentFilter}
               onChange={(e) => setIntentFilter(e.target.value)}
-              className="rounded-xl border border-white/10 bg-[#07111f] px-4 py-3 text-sm text-white outline-none"
+              className="rounded-xl border border-white/10 bg-[#162B47] px-4 py-3 text-sm text-white outline-none"
             >
               <option value="all">All Intent Levels</option>
               <option value="high">High Intent</option>

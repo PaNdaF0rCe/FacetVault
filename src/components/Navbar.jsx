@@ -3,7 +3,8 @@ import { useAuth } from "../contexts/AuthContext";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Menu, X, Bell, BellOff, Heart, MessageCircle } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
-import logo from "../assets/logo-diamond.png";
+import logo from "../assets/logo-mark.svg";
+import wordmark from "../assets/wordmark.svg";
 import { getActiveCampaign } from "../lib/services/holidayCampaign";
 import { requestNotificationPermission, silentlyRefreshToken } from "../lib/firebase/fcm";
 import { useWishlist } from "../hooks/useWishlist";
@@ -36,9 +37,7 @@ function LogoMark({ onClick }) {
         transition={{ duration: 0.2 }}
       />
       <div className="min-w-0 leading-none">
-        <div className="truncate text-[1rem] font-semibold tracking-[0.26em] text-amber-300">
-          FACET VAULT
-        </div>
+        <img src={wordmark} alt="" className="block h-3 w-auto sm:h-3.5" />
         <div className="mt-0.5 hidden text-[9px] uppercase tracking-[0.32em] text-white/40 sm:block">
           Curated · Sri Lanka
         </div>
@@ -102,7 +101,7 @@ function CustomerNav() {
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-        className="sticky top-0 z-50 border-b border-white/[0.07] bg-[rgba(2,5,18,0.92)] backdrop-blur-xl"
+        className="sticky top-0 z-50 border-b border-white/[0.07] bg-[rgba(13,27,42,0.92)] backdrop-blur-xl"
       >
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-amber-300/22 to-transparent" />
 
@@ -174,7 +173,7 @@ function CustomerNav() {
               href={WA_NAV}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-2 text-[12px] font-semibold text-white shadow-[0_2px_10px_rgba(37,211,102,0.22)] transition-[transform,opacity] hover:opacity-90 active:scale-[0.97]"
+              className="flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-2 text-[12px] font-semibold text-obsidian-900 shadow-[0_2px_10px_rgba(37,211,102,0.22)] transition-[transform,opacity] hover:opacity-90 active:scale-[0.97]"
             >
               <MessageCircle size={13} strokeWidth={2} />
               WhatsApp
@@ -258,10 +257,10 @@ function CustomerNav() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.22 }}
-            className="fixed inset-0 z-[60] bg-[rgba(2,6,23,0.97)] backdrop-blur-xl lg:hidden"
+            className="fixed inset-0 z-[60] bg-[rgba(13,27,42,0.97)] backdrop-blur-xl lg:hidden"
             onClick={() => setMobileOpen(false)}
           >
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-[radial-gradient(circle_at_50%_0%,rgba(251,191,36,0.06),transparent_60%)]" />
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-[radial-gradient(circle_at_50%_0%,rgba(201,154,71,0.06),transparent_60%)]" />
 
             <motion.div
               initial={{ opacity: 0, y: 14 }}
@@ -317,7 +316,7 @@ function CustomerNav() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.26, delay: 0.25 }}
                   onClick={() => setMobileOpen(false)}
-                  className="mt-4 flex items-center gap-2 rounded-full bg-[#25D366] px-7 py-3.5 text-[15px] font-semibold text-white shadow-[0_4px_20px_rgba(37,211,102,0.28)]"
+                  className="mt-4 flex items-center gap-2 rounded-full bg-[#25D366] px-7 py-3.5 text-[15px] font-semibold text-obsidian-900 shadow-[0_4px_20px_rgba(37,211,102,0.28)]"
                 >
                   <MessageCircle size={16} strokeWidth={2} />
                   Chat on WhatsApp
@@ -471,7 +470,7 @@ function AdminNav() {
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-        className="sticky top-0 z-50 border-b border-white/6 bg-[rgba(2,6,23,0.82)] backdrop-blur-xl"
+        className="sticky top-0 z-50 border-b border-white/6 bg-[rgba(13,27,42,0.82)] backdrop-blur-xl"
       >
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-amber-300/20 to-transparent" />
 
@@ -480,7 +479,7 @@ function AdminNav() {
             <Link to="/" className="flex min-w-0 items-center gap-3">
               <motion.img src={logo} alt="FacetVault" className="h-8 w-8 shrink-0 object-contain" whileHover={{ rotate: -4, scale: 1.04 }} transition={{ duration: 0.2 }} />
               <div className="min-w-0 leading-none">
-                <div className="truncate text-[1rem] font-semibold tracking-[0.26em] text-amber-300 sm:text-[1.05rem]">FACET VAULT</div>
+                <img src={wordmark} alt="" className="block h-3 w-auto sm:h-3.5" />
                 <div className="mt-0.5 hidden text-[9px] uppercase tracking-[0.32em] text-white/40 sm:block">Curated · Sri Lanka</div>
               </div>
             </Link>
@@ -541,13 +540,13 @@ function AdminNav() {
 
       <AnimatePresence>
         {mobileMenuOpen && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.22 }} className="fixed inset-0 z-[60] bg-[rgba(2,6,23,0.97)] backdrop-blur-xl lg:hidden" onClick={() => closeMobileMenu()}>
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-[radial-gradient(circle_at_50%_0%,rgba(251,191,36,0.06),transparent_58%)]" />
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.22 }} className="fixed inset-0 z-[60] bg-[rgba(13,27,42,0.97)] backdrop-blur-xl lg:hidden" onClick={() => closeMobileMenu()}>
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-[radial-gradient(circle_at_50%_0%,rgba(201,154,71,0.06),transparent_58%)]" />
             <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 10 }} transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }} className="flex min-h-screen flex-col" onClick={(e) => e.stopPropagation()}>
               <div className="flex items-center justify-between border-b border-white/6 px-4 py-4 sm:px-5">
                 <button type="button" onClick={() => handleMobileNavigate("/")} className="flex items-center gap-3">
                   <img src={logo} alt="FacetVault" className="h-8 w-8 shrink-0 object-contain" />
-                  <span className="text-[1rem] font-semibold tracking-[0.26em] text-amber-300">FACET VAULT</span>
+                  <img src={wordmark} alt="" className="block h-3 w-auto sm:h-3.5" />
                 </button>
                 <motion.button type="button" onClick={(e) => { e.stopPropagation(); closeMobileMenu(); }} whileTap={{ scale: 0.94 }} className="flex h-10 w-10 items-center justify-center rounded-full text-amber-300">
                   <X size={22} strokeWidth={1.8} />

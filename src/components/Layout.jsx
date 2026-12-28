@@ -35,7 +35,7 @@ function Layout() {
     location.pathname.startsWith("/admin");
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#020617] text-white">
+    <div className="flex min-h-screen flex-col bg-[#0D1B2A] text-white">
       <Navbar />
 
       <AnimatePresence

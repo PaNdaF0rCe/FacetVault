@@ -14,7 +14,7 @@ function WishCard({ item, onRemove }) {
   return (
     <article className="lux-card-elevated group flex flex-col overflow-hidden">
       <Link to={`/stone/${item.id}`} className="block">
-        <div className="relative aspect-[4/3] overflow-hidden bg-[#04101f]">
+        <div className="relative aspect-[4/3] overflow-hidden bg-[#112338]">
           {imgSrc ? (
             <img
               src={imgSrc}
@@ -112,7 +112,7 @@ export default function WishlistPage() {
             {Array.from({ length: 4 }).map((_, i) => (
               <div
                 key={i}
-                className="animate-pulse overflow-hidden rounded-[22px] border border-white/8 bg-[#04101f]"
+                className="animate-pulse overflow-hidden rounded-[22px] border border-white/8 bg-[#112338]"
               >
                 <div className="aspect-[4/3] bg-white/[0.05]" />
                 <div className="space-y-2 p-3">

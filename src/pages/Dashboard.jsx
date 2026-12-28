@@ -36,10 +36,10 @@ function formatPrice(value) {
 
 function EmptyCollectionState({ onAddGem }) {
   return (
-    <section className="overflow-hidden rounded-[28px] border border-white/8 bg-[linear-gradient(180deg,rgba(2,6,23,0.96),rgba(4,12,26,0.97))] shadow-[0_18px_50px_rgba(0,0,0,0.18)]">
-      <div className="border-b border-white/8 bg-[radial-gradient(circle_at_top,rgba(251,191,36,0.08),transparent_42%),linear-gradient(180deg,rgba(7,18,36,0.9),rgba(2,6,23,0.96))] px-5 py-8 sm:px-8 sm:py-10">
+    <section className="overflow-hidden rounded-[28px] border border-white/8 bg-[linear-gradient(180deg,rgba(13,27,42,0.96),rgba(17,35,56,0.97))] shadow-[0_18px_50px_rgba(0,0,0,0.18)]">
+      <div className="border-b border-white/8 bg-[radial-gradient(circle_at_top,rgba(201,154,71,0.08),transparent_42%),linear-gradient(180deg,rgba(22,43,71,0.9),rgba(13,27,42,0.96))] px-5 py-8 sm:px-8 sm:py-10">
         <div className="mx-auto max-w-3xl text-center">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-amber-300/18 bg-amber-300/8 text-2xl text-amber-300 shadow-[0_10px_28px_rgba(251,191,36,0.08)]">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-amber-300/18 bg-amber-300/8 text-2xl text-amber-300 shadow-[0_10px_28px_rgba(201,154,71,0.08)]">
             ◇
           </div>
 
@@ -59,7 +59,7 @@ function EmptyCollectionState({ onAddGem }) {
           <button
             type="button"
             onClick={onAddGem}
-            className="mt-6 inline-flex items-center justify-center rounded-2xl bg-amber-300 px-6 py-3 text-sm font-semibold text-[#09101c] shadow-sm transition duration-200 hover:brightness-105"
+            className="mt-6 inline-flex items-center justify-center rounded-2xl bg-amber-300 px-6 py-3 text-sm font-semibold text-[#162B47] shadow-sm transition duration-200 hover:brightness-105"
           >
             Add Your First Gem
           </button>
@@ -97,7 +97,7 @@ function EmptyCollectionState({ onAddGem }) {
 
 function StatCard({ label, value, hint }) {
   return (
-    <div className="rounded-[22px] border border-white/8 bg-[linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.015))] p-4 backdrop-blur-md">
+    <div className="rounded-[22px] border border-white/8 bg-[linear-gradient(180deg,rgba(245,235,221,0.03),rgba(245,235,221,0.015))] p-4 backdrop-blur-md">
       <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-white/42">
         {label}
       </p>
@@ -111,7 +111,7 @@ function StatCard({ label, value, hint }) {
 
 function MobileSummaryBar({ totalEntries, totalCarats, totalValue }) {
   return (
-    <section className="rounded-[22px] border border-white/8 bg-[linear-gradient(180deg,rgba(2,6,23,0.94),rgba(4,12,26,0.96))] px-3 py-3 sm:hidden">
+    <section className="rounded-[22px] border border-white/8 bg-[linear-gradient(180deg,rgba(13,27,42,0.94),rgba(17,35,56,0.96))] px-3 py-3 sm:hidden">
       <div className="grid grid-cols-3 divide-x divide-white/8 text-center">
         <div className="px-2">
           <p className="text-[10px] uppercase tracking-[0.18em] text-white/40">
@@ -150,7 +150,7 @@ function LoadingSkeletons() {
       {Array.from({ length: 8 }).map((_, index) => (
         <div
           key={index}
-          className="rounded-[22px] border border-white/8 bg-[linear-gradient(180deg,rgba(2,6,23,0.96),rgba(4,12,26,0.97))] p-4"
+          className="rounded-[22px] border border-white/8 bg-[linear-gradient(180deg,rgba(13,27,42,0.96),rgba(17,35,56,0.97))] p-4"
         >
           <div className="flex items-center gap-4">
             <div className="h-20 w-20 rounded-[18px] bg-white/[0.05] sm:h-24 sm:w-24" />
@@ -253,7 +253,7 @@ function TodayActions({ pendingDrafts, failedDrafts, unrepliedLeads, navigate })
   if (items.length === 0) return null;
 
   return (
-    <section className="rounded-[22px] border border-white/8 bg-[linear-gradient(180deg,rgba(2,6,23,0.96),rgba(4,12,26,0.97))] p-4 sm:p-5">
+    <section className="rounded-[22px] border border-white/8 bg-[linear-gradient(180deg,rgba(13,27,42,0.96),rgba(17,35,56,0.97))] p-4 sm:p-5">
       <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.26em] text-white/35">
         Today's Actions
       </p>
@@ -293,7 +293,7 @@ function BusinessOverview({ allGems, hotLeads, pendingDrafts, navigate }) {
           key={label}
           type="button"
           onClick={() => navigate(path)}
-          className="rounded-[22px] border border-white/8 bg-[linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.015))] p-4 text-left transition hover:border-white/14 hover:bg-white/[0.04]"
+          className="rounded-[22px] border border-white/8 bg-[linear-gradient(180deg,rgba(245,235,221,0.03),rgba(245,235,221,0.015))] p-4 text-left transition hover:border-white/14 hover:bg-white/[0.04]"
         >
           <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-white/42">{label}</p>
           <p className={`mt-2 text-2xl font-semibold ${accent ? "text-amber-300" : "text-white"}`}>

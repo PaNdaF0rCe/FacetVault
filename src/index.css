@@ -4,29 +4,30 @@
 
 /* ============================================================
    FACETVAULT — DESIGN TOKENS
-   Premium / luxury system: obsidian + champagne gold + sapphire
+   Premium / luxury system: navy + ocean + antique/champagne gold + ivory
    ============================================================ */
 
 :root {
-  --fv-obsidian-900: #020617;
-  --fv-obsidian-800: #04101f;
-  --fv-obsidian-700: #0a1422;
-  --fv-obsidian-600: #0f1a2e;
+  color-scheme: dark; /* dark scrollbars and native form controls */
+  --fv-obsidian-900: #0D1B2A;
+  --fv-obsidian-800: #112338;
+  --fv-obsidian-700: #162B47;
+  --fv-obsidian-600: #1B365D;
 
-  --fv-champagne-50: #fff8e1;
-  --fv-champagne-100: #fceabb;
-  --fv-champagne-200: #f7d488;
-  --fv-champagne-300: #fbbf24;
-  --fv-champagne-400: #e7a812;
-  --fv-champagne-500: #d4a017;
+  --fv-champagne-50: #FCF7EE;
+  --fv-champagne-100: #F8EBD0;
+  --fv-champagne-200: #F0D9A8;
+  --fv-champagne-300: #E6C17A;
+  --fv-champagne-400: #C99A47;
+  --fv-champagne-500: #C99A47;
 
-  --fv-sapphire-500: #3b6ed8;
-  --fv-sapphire-700: #0f2a64;
+  --fv-sapphire-500: #2A4A75;
+  --fv-sapphire-700: #1B365D;
 
-  --fv-ivory: #f8f5ee;
-  --fv-mist: rgba(255, 255, 255, 0.06);
-  --fv-hairline: rgba(255, 255, 255, 0.08);
-  --fv-hairline-strong: rgba(255, 255, 255, 0.14);
+  --fv-ivory: #F5EBDD;
+  --fv-mist: rgba(245, 235, 221, 0.06);
+  --fv-hairline: rgba(245, 235, 221, 0.08);
+  --fv-hairline-strong: rgba(245, 235, 221, 0.14);
 
   --fv-shadow-soft: 0 12px 36px rgba(0, 0, 0, 0.16);
   --fv-shadow-elevated: 0 22px 58px rgba(0, 0, 0, 0.32);
@@ -52,24 +53,24 @@ html {
 body {
   margin: 0;
   font-family: Inter, system-ui, -apple-system, sans-serif;
-  background-color: #040710;
+  background-color: #0D1B2A;
   background-image:
     radial-gradient(
       ellipse 60% 38% at 18% 10%,
-      rgba(251, 191, 36, 0.07),
+      rgba(201, 154, 71, 0.07),
       transparent 55%
     ),
     radial-gradient(
       ellipse 55% 40% at 82% 88%,
-      rgba(59, 110, 216, 0.09),
+      rgba(27, 54, 93, 0.7),
       transparent 55%
     ),
     radial-gradient(
       ellipse 50% 30% at 50% 50%,
-      rgba(251, 191, 36, 0.03),
+      rgba(201, 154, 71, 0.03),
       transparent 65%
     );
-  color: #e5e7eb;
+  color: #F5EBDD;
   letter-spacing: 0.2px;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -99,8 +100,8 @@ img {
 }
 
 ::selection {
-  background: rgba(251, 191, 36, 0.28);
-  color: #fff;
+  background: rgba(201, 154, 71, 0.28);
+  color: #F5EBDD;
 }
 
 /* ============================================================
@@ -134,7 +135,7 @@ h4 {
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.34em;
-  color: rgba(251, 191, 36, 0.78);
+  color: rgba(201, 154, 71, 0.78);
 }
 
 .lux-eyebrow-rule {
@@ -145,14 +146,14 @@ h4 {
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.34em;
-  color: rgba(251, 191, 36, 0.78);
+  color: rgba(201, 154, 71, 0.78);
 }
 
 .lux-eyebrow-rule::before {
   content: "";
   width: 28px;
   height: 1px;
-  background: rgba(251, 191, 36, 0.55);
+  background: rgba(201, 154, 71, 0.55);
 }
 
 /* ============================================================
@@ -160,11 +161,11 @@ h4 {
    ============================================================ */
 
 .lux-input {
-  background: rgba(8, 14, 26, 0.72);
+  background: rgba(22, 43, 71, 0.72);
   border: 1px solid var(--fv-hairline);
   border-radius: 14px;
   padding: 12px 14px;
-  color: #f8fafc;
+  color: #F5EBDD;
   font-size: 14px;
   transition:
     border-color 0.25s var(--fv-ease),
@@ -175,26 +176,26 @@ h4 {
 }
 
 .lux-input::placeholder {
-  color: rgba(148, 163, 184, 0.7);
+  color: rgba(170, 166, 160, 0.7);
 }
 
 .lux-input:hover {
-  border-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(245, 235, 221, 0.14);
 }
 
 .lux-input:focus {
   outline: none;
-  border-color: rgba(251, 191, 36, 0.55);
-  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.10);
-  background: rgba(10, 18, 32, 0.85);
+  border-color: rgba(201, 154, 71, 0.55);
+  box-shadow: 0 0 0 3px rgba(201, 154, 71, 0.10);
+  background: rgba(22, 43, 71, 0.85);
 }
 
 .input-dark {
   background: var(--fv-obsidian-900);
-  border: 1px solid #1e293b;
+  border: 1px solid #1B365D;
   border-radius: 10px;
   padding: 9px 12px;
-  color: #e5e7eb;
+  color: #F5EBDD;
   transition:
     border-color 0.2s var(--fv-ease),
     box-shadow 0.2s var(--fv-ease),
@@ -202,13 +203,13 @@ h4 {
 }
 
 .input-dark:hover {
-  border-color: #334155;
+  border-color: #2A4A75;
 }
 
 .input-dark:focus {
   outline: none;
   border-color: var(--fv-champagne-300);
-  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.10);
+  box-shadow: 0 0 0 3px rgba(201, 154, 71, 0.10);
 }
 
 /* ============================================================
@@ -221,8 +222,8 @@ h4 {
   align-items: center;
   justify-content: center;
   border-radius: 999px;
-  background: linear-gradient(135deg, #fbe488 0%, #fbbf24 48%, #d4a017 100%);
-  color: #0b101c;
+  background: linear-gradient(135deg, #F0D9A8 0%, #E6C17A 48%, #C99A47 100%);
+  color: #162B47;
   padding: 12px 22px;
   font-weight: 600;
   font-size: 13.5px;
@@ -233,9 +234,9 @@ h4 {
     box-shadow 0.25s var(--fv-ease),
     filter 0.25s var(--fv-ease);
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.45) inset,
+    0 1px 0 rgba(245, 235, 221, 0.45) inset,
     0 -1px 0 rgba(0, 0, 0, 0.08) inset,
-    0 6px 20px rgba(251, 191, 36, 0.18);
+    0 6px 20px rgba(201, 154, 71, 0.18);
   will-change: transform;
   isolation: isolate;
   overflow: hidden;
@@ -249,7 +250,7 @@ h4 {
   background: linear-gradient(
     115deg,
     transparent 30%,
-    rgba(255, 255, 255, 0.55) 50%,
+    rgba(245, 235, 221, 0.55) 50%,
     transparent 70%
   );
   transform: translateX(-120%);
@@ -261,9 +262,9 @@ h4 {
   filter: brightness(1.04);
   transform: translateY(-1.5px);
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.5) inset,
+    0 1px 0 rgba(245, 235, 221, 0.5) inset,
     0 -1px 0 rgba(0, 0, 0, 0.1) inset,
-    0 12px 30px rgba(251, 191, 36, 0.28);
+    0 12px 30px rgba(201, 154, 71, 0.28);
 }
 
 .lux-button-primary:hover::after {
@@ -277,9 +278,9 @@ h4 {
 .lux-button-primary:focus-visible {
   outline: none;
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.45) inset,
+    0 1px 0 rgba(245, 235, 221, 0.45) inset,
     0 -1px 0 rgba(0, 0, 0, 0.08) inset,
-    0 0 0 3px rgba(251, 191, 36, 0.32);
+    0 0 0 3px rgba(201, 154, 71, 0.32);
 }
 
 .lux-button-primary:disabled {
@@ -293,9 +294,9 @@ h4 {
   align-items: center;
   justify-content: center;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(10, 18, 32, 0.55);
-  color: #e5e7eb;
+  border: 1px solid rgba(245, 235, 221, 0.14);
+  background: rgba(22, 43, 71, 0.55);
+  color: #F5EBDD;
   padding: 12px 22px;
   font-weight: 500;
   font-size: 13.5px;
@@ -311,16 +312,16 @@ h4 {
 }
 
 .lux-button-secondary:hover {
-  border-color: rgba(251, 191, 36, 0.55);
-  color: #fff;
-  background: rgba(15, 23, 42, 0.78);
+  border-color: rgba(201, 154, 71, 0.55);
+  color: #F5EBDD;
+  background: rgba(27, 54, 93, 0.78);
   transform: translateY(-1.5px);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
 }
 
 .lux-button-secondary:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.18);
+  box-shadow: 0 0 0 3px rgba(201, 154, 71, 0.18);
 }
 
 .lux-button-ghost {
@@ -330,7 +331,7 @@ h4 {
   border-radius: 999px;
   border: 1px solid transparent;
   background: transparent;
-  color: rgba(255, 255, 255, 0.78);
+  color: rgba(245, 235, 221, 0.78);
   padding: 9px 16px;
   font-size: 13px;
   font-weight: 500;
@@ -341,9 +342,9 @@ h4 {
 }
 
 .lux-button-ghost:hover {
-  color: #fff;
-  background: rgba(255, 255, 255, 0.04);
-  border-color: rgba(255, 255, 255, 0.08);
+  color: #F5EBDD;
+  background: rgba(245, 235, 221, 0.04);
+  border-color: rgba(245, 235, 221, 0.08);
 }
 
 /* ============================================================
@@ -351,7 +352,7 @@ h4 {
    ============================================================ */
 
 .lux-card {
-  background: rgba(10, 18, 32, 0.92);
+  background: rgba(22, 43, 71, 0.92);
   border: 1px solid var(--fv-hairline);
   border-radius: 18px;
   transition:
@@ -362,7 +363,7 @@ h4 {
 
 @media (hover: hover) {
   .lux-card:hover {
-    border-color: rgba(251, 191, 36, 0.28);
+    border-color: rgba(201, 154, 71, 0.28);
     transform: translateY(-3px);
     box-shadow: var(--fv-shadow-elevated);
     will-change: transform;
@@ -375,10 +376,10 @@ h4 {
   border-radius: 22px;
   background: linear-gradient(
     180deg,
-    rgba(8, 15, 28, 0.96),
-    rgba(3, 8, 18, 0.98)
+    rgba(22, 43, 71, 0.96),
+    rgba(13, 27, 42, 0.98)
   );
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(245, 235, 221, 0.09);
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.30), 0 2px 6px rgba(0, 0, 0, 0.20);
   transition:
     transform 0.35s var(--fv-ease),
@@ -395,11 +396,11 @@ h4 {
   border-radius: inherit;
   background: conic-gradient(
     from 140deg at 50% 50%,
-    rgba(251, 191, 36, 0) 0deg,
-    rgba(251, 191, 36, 0.55) 90deg,
-    rgba(251, 191, 36, 0) 180deg,
-    rgba(251, 191, 36, 0.4) 270deg,
-    rgba(251, 191, 36, 0) 360deg
+    rgba(201, 154, 71, 0) 0deg,
+    rgba(201, 154, 71, 0.55) 90deg,
+    rgba(201, 154, 71, 0) 180deg,
+    rgba(201, 154, 71, 0.4) 270deg,
+    rgba(201, 154, 71, 0) 360deg
   );
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
@@ -414,8 +415,8 @@ h4 {
 @media (hover: hover) {
   .lux-card-elevated:hover {
     transform: translateY(-4px);
-    box-shadow: 0 28px 64px rgba(0, 0, 0, 0.42), 0 4px 12px rgba(0, 0, 0, 0.24), 0 0 0 1px rgba(251, 191, 36, 0.08);
-    border-color: rgba(251, 191, 36, 0.12);
+    box-shadow: 0 28px 64px rgba(0, 0, 0, 0.42), 0 4px 12px rgba(0, 0, 0, 0.24), 0 0 0 1px rgba(201, 154, 71, 0.08);
+    border-color: rgba(201, 154, 71, 0.12);
     will-change: transform;
   }
 
@@ -433,7 +434,7 @@ h4 {
   background: linear-gradient(
     to right,
     transparent,
-    rgba(251, 191, 36, 0.32),
+    rgba(201, 154, 71, 0.32),
     transparent
   );
 }
@@ -448,7 +449,7 @@ h4 {
   background: linear-gradient(
     to bottom,
     transparent,
-    rgba(251, 191, 36, 0.28),
+    rgba(201, 154, 71, 0.28),
     transparent
   );
 }
@@ -473,7 +474,7 @@ h4 {
   border-radius: inherit;
   background: radial-gradient(
     circle at center,
-    rgba(251, 191, 36, 0.16),
+    rgba(201, 154, 71, 0.16),
     transparent 70%
   );
   opacity: 0;
@@ -498,7 +499,7 @@ h4 {
   z-index: -1;
   background: radial-gradient(
     circle at 50% 30%,
-    rgba(251, 191, 36, 0.10),
+    rgba(201, 154, 71, 0.10),
     transparent 60%
   );
   pointer-events: none;
@@ -524,14 +525,14 @@ h4 {
 }
 
 .lux-spinner::before {
-  border-top-color: rgba(251, 191, 36, 0.85);
-  border-right-color: rgba(251, 191, 36, 0.35);
+  border-top-color: rgba(201, 154, 71, 0.85);
+  border-right-color: rgba(201, 154, 71, 0.35);
   animation: lux-spin 0.95s cubic-bezier(0.5, 0.1, 0.5, 0.9) infinite;
 }
 
 .lux-spinner::after {
   inset: 6px;
-  border-top-color: rgba(255, 255, 255, 0.45);
+  border-top-color: rgba(245, 235, 221, 0.45);
   animation: lux-spin 1.6s linear infinite reverse;
 }
 
@@ -555,16 +556,16 @@ h4 {
   font-weight: 500;
   letter-spacing: 0.04em;
   border: 1px solid var(--fv-hairline);
-  background: rgba(255, 255, 255, 0.025);
-  color: rgba(255, 255, 255, 0.72);
+  background: rgba(245, 235, 221, 0.025);
+  color: rgba(245, 235, 221, 0.72);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
 }
 
 .lux-pill-gold {
-  border-color: rgba(251, 191, 36, 0.28);
-  background: rgba(251, 191, 36, 0.10);
-  color: #fde08a;
+  border-color: rgba(201, 154, 71, 0.28);
+  background: rgba(201, 154, 71, 0.10);
+  color: #F0D9A8;
 }
 
 /* ============================================================
@@ -574,9 +575,9 @@ h4 {
 .lux-shimmer {
   background: linear-gradient(
     90deg,
-    rgba(255, 255, 255, 0.04) 0%,
-    rgba(255, 255, 255, 0.10) 50%,
-    rgba(255, 255, 255, 0.04) 100%
+    rgba(245, 235, 221, 0.04) 0%,
+    rgba(245, 235, 221, 0.10) 50%,
+    rgba(245, 235, 221, 0.04) 100%
   );
   background-size: 200% 100%;
   animation: lux-shimmer-anim 1.6s ease-in-out infinite;
@@ -618,27 +619,27 @@ h4 {
 }
 
 .fv-section-alt {
-  background: rgba(6, 11, 20, 0.68);
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-  box-shadow: inset 0 1px 0 rgba(251, 191, 36, 0.04), inset 0 -1px 0 rgba(251, 191, 36, 0.04);
+  background: rgba(17, 35, 56, 0.68);
+  border-top: 1px solid rgba(245, 235, 221, 0.07);
+  border-bottom: 1px solid rgba(245, 235, 221, 0.07);
+  box-shadow: inset 0 1px 0 rgba(201, 154, 71, 0.04), inset 0 -1px 0 rgba(201, 154, 71, 0.04);
 }
 
 .fv-body {
   font-size: 15px;
   line-height: 1.74;
-  color: rgba(203, 213, 225, 0.94);
+  color: rgba(219, 211, 198, 0.94);
 }
 
 .fv-body-sm {
   font-size: 13.5px;
   line-height: 1.66;
-  color: rgba(163, 177, 196, 0.90);
+  color: rgba(185, 179, 170, 0.90);
 }
 
 /* Trust card with left amber accent */
 .fv-trust-card {
-  border-left: 2px solid rgba(251, 191, 36, 0.35);
+  border-left: 2px solid rgba(201, 154, 71, 0.35);
   padding-left: 1.25rem;
 }
 
@@ -654,7 +655,7 @@ h4 {
   top: 2rem;
   bottom: 2rem;
   width: 1px;
-  background: linear-gradient(to bottom, rgba(251,191,36,0.25), rgba(251,191,36,0.08), transparent);
+  background: linear-gradient(to bottom, rgba(201,154,71,0.25), rgba(201,154,71,0.08), transparent);
   pointer-events: none;
 }
 
@@ -691,7 +692,7 @@ h4 {
 }
 
 :focus-visible {
-  outline: 2px solid rgba(251, 191, 36, 0.55);
+  outline: 2px solid rgba(201, 154, 71, 0.55);
   outline-offset: 2px;
   border-radius: 4px;
 }

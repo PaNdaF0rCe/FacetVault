@@ -221,7 +221,7 @@ function FilterPill({ active, label, onClick }) {
       onClick={onClick}
       className={`shrink-0 rounded-full px-4 py-2 text-sm font-medium transition ${
         active
-          ? "bg-amber-400 text-[#09101c]"
+          ? "bg-amber-400 text-[#162B47]"
           : "bg-white/8 text-white/80 hover:bg-white/12"
       }`}
     >
@@ -426,7 +426,7 @@ export default function Reports() {
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-5 text-white sm:px-6 lg:px-8">
-      <div className="rounded-[28px] border border-white/8 bg-[linear-gradient(180deg,rgba(2,6,23,0.96),rgba(4,12,26,0.98))] p-4 sm:p-6">
+      <div className="rounded-[28px] border border-white/8 bg-[linear-gradient(180deg,rgba(13,27,42,0.96),rgba(17,35,56,0.98))] p-4 sm:p-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-[11px] uppercase tracking-[0.22em] text-amber-300/70">
@@ -446,7 +446,7 @@ export default function Reports() {
             <button
               type="button"
               onClick={exportCSV}
-              className="inline-flex items-center justify-center rounded-2xl bg-amber-400 px-4 py-3 text-sm font-semibold text-[#09101c] transition hover:brightness-105"
+              className="inline-flex items-center justify-center rounded-2xl bg-amber-400 px-4 py-3 text-sm font-semibold text-[#162B47] transition hover:brightness-105"
             >
               Download Report (CSV)
             </button>

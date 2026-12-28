@@ -91,7 +91,7 @@ function getPrimaryBadge(item) {
   if (isNewArrival(item)) {
     return {
       label: "New",
-      className: "border-sky-300/16 bg-sky-300/8 text-sky-200",
+      className: "border-amber-300/20 bg-amber-300/10 text-amber-200",
     };
   }
 
@@ -281,7 +281,7 @@ function MarketplaceCard({ item, rates, currency, campaign, isWishlisted, onTogg
   return (
     <article className="lux-card-elevated group flex h-full flex-col overflow-hidden">
       <Link to={`/stone/${item.id}`} className="block">
-        <div className="relative aspect-square w-full overflow-hidden bg-[#04101f]">
+        <div className="relative aspect-square w-full overflow-hidden bg-[#112338]">
           <MarketplaceMedia item={item} />
 
           <div className="absolute right-2.5 top-2.5 flex flex-col items-end gap-1.5">
@@ -404,7 +404,7 @@ function CampaignBanner({ campaign }) {
       : "Sale ends today";
 
   return (
-    <div className="rounded-[22px] border border-amber-300/20 bg-[linear-gradient(135deg,rgba(251,191,36,0.08),rgba(251,191,36,0.04))] px-5 py-4">
+    <div className="rounded-[22px] border border-amber-300/20 bg-[linear-gradient(135deg,rgba(201,154,71,0.08),rgba(201,154,71,0.04))] px-5 py-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="text-[10px] font-medium uppercase tracking-[0.26em] text-amber-300/70">
@@ -424,7 +424,7 @@ function CampaignBanner({ campaign }) {
 
 function LoadingCard() {
   return (
-    <div className="animate-pulse overflow-hidden rounded-[22px] border border-white/8 bg-[linear-gradient(180deg,rgba(2,6,23,0.96),rgba(4,12,26,0.97))]">
+    <div className="animate-pulse overflow-hidden rounded-[22px] border border-white/8 bg-[linear-gradient(180deg,rgba(13,27,42,0.96),rgba(17,35,56,0.97))]">
       <div className="aspect-square bg-white/[0.05]" />
       <div className="space-y-3 p-3">
         <div className="h-4 w-2/3 rounded bg-white/[0.05]" />
@@ -657,7 +657,7 @@ function Marketplace() {
         <CampaignBanner campaign={campaign} />
 
         <section className="relative pb-3 sm:pb-4">
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-[radial-gradient(circle_at_18%_0%,rgba(251,191,36,0.035),transparent_55%)]" />
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-[radial-gradient(circle_at_18%_0%,rgba(201,154,71,0.035),transparent_55%)]" />
 
           <div className="relative z-10">
             <p className="lux-eyebrow-rule text-[10px] text-amber-300/75">

@@ -265,7 +265,7 @@ function ReviewForm({ onSubmitted }) {
           onChange={(e) => setText(e.target.value.slice(0, REVIEW_CHAR_LIMIT))}
           placeholder="What was your experience like?"
           rows={3}
-          className="w-full resize-none rounded-2xl border border-white/8 bg-[#020617] px-4 py-3 text-[14px] text-white placeholder:text-white/25 outline-none transition focus:border-amber-300/30 focus:shadow-[0_0_0_3px_rgba(251,191,36,0.06)]"
+          className="w-full resize-none rounded-2xl border border-white/8 bg-[#0D1B2A] px-4 py-3 text-[14px] text-white placeholder:text-white/25 outline-none transition focus:border-amber-300/30 focus:shadow-[0_0_0_3px_rgba(201,154,71,0.06)]"
         />
         <p className="mt-1 text-right text-[11px] text-white/25">{text.length}/{REVIEW_CHAR_LIMIT}</p>
       </div>
@@ -291,7 +291,7 @@ function ReviewForm({ onSubmitted }) {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Priya M."
-              className="w-full rounded-2xl border border-white/8 bg-[#020617] px-4 py-2.5 text-[14px] text-white placeholder:text-white/25 outline-none transition focus:border-amber-300/30 focus:shadow-[0_0_0_3px_rgba(251,191,36,0.06)]"
+              className="w-full rounded-2xl border border-white/8 bg-[#0D1B2A] px-4 py-2.5 text-[14px] text-white placeholder:text-white/25 outline-none transition focus:border-amber-300/30 focus:shadow-[0_0_0_3px_rgba(201,154,71,0.06)]"
             />
           </div>
           <div>
@@ -301,7 +301,7 @@ function ReviewForm({ onSubmitted }) {
               value={location}
               onChange={(e) => setLocation(e.target.value)}
               placeholder="e.g. Colombo"
-              className="w-full rounded-2xl border border-white/8 bg-[#020617] px-4 py-2.5 text-[14px] text-white placeholder:text-white/25 outline-none transition focus:border-amber-300/30 focus:shadow-[0_0_0_3px_rgba(251,191,36,0.06)]"
+              className="w-full rounded-2xl border border-white/8 bg-[#0D1B2A] px-4 py-2.5 text-[14px] text-white placeholder:text-white/25 outline-none transition focus:border-amber-300/30 focus:shadow-[0_0_0_3px_rgba(201,154,71,0.06)]"
             />
           </div>
         </div>
@@ -561,7 +561,7 @@ function Home() {
                   </div>
 
                   {/* floating trust badge */}
-                  <div className="absolute -bottom-3 -right-3 flex items-center gap-1.5 rounded-full border border-amber-300/22 bg-[rgba(5,8,16,0.88)] px-3 py-2 shadow-lg backdrop-blur-md sm:-bottom-4 sm:-right-4 sm:gap-2 sm:px-4 sm:py-2.5">
+                  <div className="absolute -bottom-3 -right-3 flex items-center gap-1.5 rounded-full border border-amber-300/22 bg-[rgba(13,27,42,0.88)] px-3 py-2 shadow-lg backdrop-blur-md sm:-bottom-4 sm:-right-4 sm:gap-2 sm:px-4 sm:py-2.5">
                     <ShieldCheck size={11} className="shrink-0 text-amber-300 sm:size-[13px]" />
                     <span className="text-[10px] font-medium text-white/90 sm:text-[11.5px]">LGL Certified Partner</span>
                   </div>
@@ -780,7 +780,7 @@ function Home() {
             whileInView="show"
             viewport={{ once: true, amount: 0.1 }}
             variants={fadeUp}
-            className="mx-auto max-w-6xl rounded-[34px] border border-white/8 bg-[linear-gradient(180deg,rgba(10,18,32,0.72),rgba(6,11,22,0.9))] p-8 shadow-[0_24px_70px_rgba(0,0,0,0.24)] backdrop-blur-md sm:p-10 lg:p-12"
+            className="mx-auto max-w-6xl rounded-[34px] border border-white/8 bg-[linear-gradient(180deg,rgba(22,43,71,0.72),rgba(17,35,56,0.9))] p-8 shadow-[0_24px_70px_rgba(0,0,0,0.24)] backdrop-blur-md sm:p-10 lg:p-12"
           >
             <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
               <div>
@@ -948,7 +948,7 @@ function Home() {
             whileInView="show"
             viewport={{ once: true, amount: 0.25 }}
             variants={fadeUp}
-            className="relative mx-auto max-w-5xl overflow-hidden rounded-[30px] border border-white/8 bg-[rgba(10,18,32,0.68)] p-8 text-center shadow-[0_24px_70px_rgba(0,0,0,0.22)] backdrop-blur-md sm:p-12"
+            className="relative mx-auto max-w-5xl overflow-hidden rounded-[30px] border border-white/8 bg-[rgba(22,43,71,0.68)] p-8 text-center shadow-[0_24px_70px_rgba(0,0,0,0.22)] backdrop-blur-md sm:p-12"
           >
             <div className="pointer-events-none absolute inset-0 -z-10">
               <div className="absolute left-1/2 top-0 h-[240px] w-[500px] -translate-x-1/2 rounded-full bg-amber-400/8 blur-3xl" />
@@ -982,7 +982,7 @@ function Home() {
       </div>
 
       {/* ── STICKY MOBILE BOTTOM BAR ── */}
-      <div className="fixed bottom-0 left-0 right-0 z-40 flex gap-2 border-t border-white/8 bg-[rgba(5,8,16,0.94)] p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-lg sm:hidden">
+      <div className="fixed bottom-0 left-0 right-0 z-40 flex gap-2 border-t border-white/8 bg-[rgba(13,27,42,0.94)] p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-lg sm:hidden">
         <Link
           to="/collection"
           className="lux-button-primary flex-1 py-3.5 text-[14px]"
@@ -993,7 +993,7 @@ function Home() {
           href={WA_GENERAL}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex flex-1 items-center justify-center gap-2 rounded-full bg-[#25D366] py-3.5 text-[14px] font-semibold text-white shadow-[0_2px_12px_rgba(37,211,102,0.28)] transition-[transform,opacity] duration-150 hover:opacity-90 active:scale-[0.97]"
+          className="flex flex-1 items-center justify-center gap-2 rounded-full bg-[#25D366] py-3.5 text-[14px] font-semibold text-obsidian-900 shadow-[0_2px_12px_rgba(37,211,102,0.28)] transition-[transform,opacity] duration-150 hover:opacity-90 active:scale-[0.97]"
         >
           <MessageCircle size={15} strokeWidth={2} />
           WhatsApp

@@ -62,11 +62,11 @@ function EditGemPage() {
     return (
       <div className="space-y-4">
         <Toast toast={toast} onClose={() => setToast(null)} />
-        <section className="rounded-[28px] border border-white/8 bg-[linear-gradient(180deg,rgba(7,18,36,0.76),rgba(4,12,26,0.74))] p-6">
+        <section className="rounded-[28px] border border-white/8 bg-[linear-gradient(180deg,rgba(22,43,71,0.76),rgba(17,35,56,0.74))] p-6">
           <div className="h-6 w-40 rounded bg-white/[0.05]" />
           <div className="mt-4 h-4 w-64 rounded bg-white/[0.05]" />
         </section>
-        <section className="rounded-[28px] border border-white/8 bg-[linear-gradient(180deg,rgba(2,6,23,0.96),rgba(4,12,26,0.97))] p-6">
+        <section className="rounded-[28px] border border-white/8 bg-[linear-gradient(180deg,rgba(13,27,42,0.96),rgba(17,35,56,0.97))] p-6">
           <div className="h-64 rounded-[26px] bg-white/[0.05]" />
         </section>
       </div>
@@ -77,7 +77,7 @@ function EditGemPage() {
     return (
       <div className="space-y-4">
         <Toast toast={toast} onClose={() => setToast(null)} />
-        <section className="rounded-[28px] border border-white/8 bg-[linear-gradient(180deg,rgba(2,6,23,0.96),rgba(4,12,26,0.97))] p-6 text-center">
+        <section className="rounded-[28px] border border-white/8 bg-[linear-gradient(180deg,rgba(13,27,42,0.96),rgba(17,35,56,0.97))] p-6 text-center">
           <p className="text-sm uppercase tracking-[0.2em] text-red-400/80">
             Edit unavailable
           </p>
