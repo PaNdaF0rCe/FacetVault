@@ -29,7 +29,7 @@ const stagger = {
 
 function TrustCheck({ text }) {
   return (
-    <div className="flex items-center gap-2 text-[13.5px] text-slate-200">
+    <div className="flex items-center gap-2 text-[13.5px] text-white/85">
       <ShieldCheck size={14} className="shrink-0 text-amber-300/80" />
       <span>{text}</span>
     </div>
@@ -663,7 +663,7 @@ function Home() {
                   {["Natural, not synthetic", "Ethically sourced", "Transparent treatment disclosure"].map((t) => (
                     <div key={t} className="flex items-center gap-2.5">
                       <div className="h-1.5 w-1.5 rounded-full bg-amber-300/70" />
-                      <span className="text-[13.5px] text-slate-300/90">{t}</span>
+                      <span className="text-[13.5px] text-white/70">{t}</span>
                     </div>
                   ))}
                 </div>

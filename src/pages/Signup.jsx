@@ -97,7 +97,7 @@ function Signup() {
               Create account
             </h1>
             <div className="mx-auto mt-3 h-px w-10 bg-gradient-to-r from-transparent via-amber-300/55 to-transparent" />
-            <p className="mt-3 text-[13.5px] leading-relaxed text-slate-400">
+            <p className="mt-3 text-[13.5px] leading-relaxed text-white/60">
               Create an account to browse the public collection and contact for
               listed stones.
             </p>
@@ -151,7 +151,7 @@ function Signup() {
 
           <div className="my-5 flex items-center gap-3 sm:my-6">
             <div className="h-px flex-1 bg-white/10" />
-            <span className="text-[10px] uppercase tracking-[0.24em] text-slate-500">
+            <span className="text-[10px] uppercase tracking-[0.24em] text-white/45">
               or
             </span>
             <div className="h-px flex-1 bg-white/10" />
@@ -166,7 +166,7 @@ function Signup() {
             Continue with Google
           </button>
 
-          <p className="mt-5 text-center text-sm text-slate-400 sm:mt-6">
+          <p className="mt-5 text-center text-sm text-white/60 sm:mt-6">
             Already have an account?{" "}
             <Link
               to="/login"

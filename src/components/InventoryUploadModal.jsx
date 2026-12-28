@@ -6,10 +6,10 @@ import {
 
 function FieldLabel({ children, optional = false }) {
   return (
-    <label className="mb-1.5 block text-xs font-medium uppercase tracking-[0.16em] text-gray-400">
+    <label className="mb-1.5 block text-xs font-medium uppercase tracking-[0.16em] text-white/60">
       {children}{" "}
       {optional && (
-        <span className="normal-case tracking-normal text-gray-500">
+        <span className="normal-case tracking-normal text-white/45">
           (optional)
         </span>
       )}
@@ -39,7 +39,7 @@ function TextInput({
       min={min}
       step={step}
       disabled={disabled}
-      className="w-full rounded-xl border border-[#1B365D] bg-[#0D1B2A] px-4 py-3 text-gray-100 placeholder-gray-500 outline-none transition focus:border-amber-400 disabled:cursor-not-allowed disabled:opacity-50"
+      className="w-full rounded-xl border border-[#1B365D] bg-[#0D1B2A] px-4 py-3 text-white placeholder-white/45 outline-none transition focus:border-amber-400 disabled:cursor-not-allowed disabled:opacity-50"
     />
   );
 }
@@ -443,7 +443,7 @@ function InventoryUploadModal({
     >
       <div className="flex min-h-full items-start justify-center overflow-y-auto px-3 py-4 sm:items-center sm:px-4 sm:py-6">
         <div
-          className="my-0 flex max-h-[calc(100vh-2rem)] w-full max-w-[720px] flex-col overflow-hidden rounded-[26px] border border-white/10 bg-[#0D1B2A] text-gray-200 shadow-[0_24px_70px_rgba(0,0,0,0.45)] sm:max-h-[92vh] sm:max-w-3xl sm:rounded-3xl"
+          className="my-0 flex max-h-[calc(100vh-2rem)] w-full max-w-[720px] flex-col overflow-hidden rounded-[26px] border border-white/10 bg-[#0D1B2A] text-white/85 shadow-[0_24px_70px_rgba(0,0,0,0.45)] sm:max-h-[92vh] sm:max-w-3xl sm:rounded-3xl"
           onClick={(e) => e.stopPropagation()}
         >
           <div className="sticky top-0 z-10 border-b border-white/10 bg-[#112338]/95 px-4 py-4 backdrop-blur sm:px-6">
@@ -455,7 +455,7 @@ function InventoryUploadModal({
                 <h2 className="mt-1 text-xl font-semibold text-amber-300 sm:text-2xl">
                   {isEditMode ? "Edit Gem" : "Add New Gem"}
                 </h2>
-                <p className="mt-1 text-sm text-gray-400">
+                <p className="mt-1 text-sm text-white/60">
                   {isEditMode
                     ? "Update the gem details, manage sale status, and optionally replace the current image."
                     : "Save the stone details, attach a photo, and choose whether to list it publicly for sale."}
@@ -466,7 +466,7 @@ function InventoryUploadModal({
                 type="button"
                 onClick={onClose}
                 disabled={saving}
-                className="shrink-0 rounded-xl border border-white/10 px-3 py-2 text-sm text-gray-300 transition hover:border-white/20 hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+                className="shrink-0 rounded-xl border border-white/10 px-3 py-2 text-sm text-white/70 transition hover:border-white/20 hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
                 aria-label="Close gem modal"
               >
                 ✕
@@ -486,7 +486,7 @@ function InventoryUploadModal({
                     <h3 className="text-sm font-semibold text-white">
                       Gem details
                     </h3>
-                    <p className="mt-1 text-xs text-gray-400">
+                    <p className="mt-1 text-xs text-white/60">
                       Basic identification and collection information.
                     </p>
                   </div>
@@ -512,7 +512,7 @@ function InventoryUploadModal({
                           placeholder="Spinel"
                           value={formData.stoneType}
                           onChange={handleChange}
-                          className="w-full rounded-xl border border-[#1B365D] bg-[#0D1B2A] px-4 py-3 text-gray-100 placeholder-gray-500 outline-none transition focus:border-amber-400"
+                          className="w-full rounded-xl border border-[#1B365D] bg-[#0D1B2A] px-4 py-3 text-white placeholder-white/45 outline-none transition focus:border-amber-400"
                         />
                         <datalist id="stoneTypes">
                           <option value="Sapphire" />
@@ -581,7 +581,7 @@ function InventoryUploadModal({
                         name="category"
                         value={formData.category}
                         onChange={handleChange}
-                        className="w-full rounded-xl border border-[#1B365D] bg-[#0D1B2A] px-4 py-3 text-gray-100 outline-none transition focus:border-amber-400"
+                        className="w-full rounded-xl border border-[#1B365D] bg-[#0D1B2A] px-4 py-3 text-white outline-none transition focus:border-amber-400"
                       >
                         <option value="Gem">Gem</option>
                         <option value="Rough">Rough</option>
@@ -666,7 +666,7 @@ function InventoryUploadModal({
                     <h3 className="text-sm font-semibold text-white">
                       Sale settings
                     </h3>
-                    <p className="mt-1 text-xs text-gray-400">
+                    <p className="mt-1 text-xs text-white/60">
                       Control sale visibility, showcase status, and sold state.
                     </p>
                   </div>
@@ -684,7 +684,7 @@ function InventoryUploadModal({
                         <p className="text-sm font-medium text-white">
                           Mark as sold
                         </p>
-                        <p className="text-xs text-gray-400">
+                        <p className="text-xs text-white/60">
                           Sold gems are automatically removed from public sale visibility.
                         </p>
                       </div>
@@ -703,7 +703,7 @@ function InventoryUploadModal({
                         <p className="text-sm font-medium text-white">
                           List this gem for sale
                         </p>
-                        <p className="text-xs text-gray-400">
+                        <p className="text-xs text-white/60">
                           Public visitors will only see gems switched on here.
                         </p>
                       </div>
@@ -738,7 +738,7 @@ function InventoryUploadModal({
                         <p className="text-sm font-medium text-white">
                           Featured
                         </p>
-                        <p className="text-xs text-gray-400">
+                        <p className="text-xs text-white/60">
                           Highlight this stone in the marketplace.
                         </p>
                       </div>
@@ -756,7 +756,7 @@ function InventoryUploadModal({
                         <p className="text-sm font-medium text-white">
                           Collector Piece
                         </p>
-                        <p className="text-xs text-gray-400">
+                        <p className="text-xs text-white/60">
                           Mark this as premium or special inventory.
                         </p>
                       </div>
@@ -767,7 +767,7 @@ function InventoryUploadModal({
                 <section className="rounded-[24px] border border-white/10 bg-[#112338]/70 p-4 sm:p-5">
                   <div className="mb-4">
                     <h3 className="text-sm font-semibold text-white">Notes</h3>
-                    <p className="mt-1 text-xs text-gray-400">
+                    <p className="mt-1 text-xs text-white/60">
                       Add anything useful like purchase source, treatment, or
                       identification notes.
                     </p>
@@ -780,7 +780,7 @@ function InventoryUploadModal({
                       placeholder="Bought for personal collection. Nice purple saturation. Needs further identification check."
                       value={formData.notes}
                       onChange={handleChange}
-                      className="min-h-[110px] w-full rounded-xl border border-[#1B365D] bg-[#0D1B2A] px-4 py-3 text-gray-100 placeholder-gray-500 outline-none transition focus:border-amber-400"
+                      className="min-h-[110px] w-full rounded-xl border border-[#1B365D] bg-[#0D1B2A] px-4 py-3 text-white placeholder-white/45 outline-none transition focus:border-amber-400"
                     />
                   </div>
                 </section>
@@ -792,7 +792,7 @@ function InventoryUploadModal({
                     <h3 className="text-sm font-semibold text-white">
                       Gem Photo
                     </h3>
-                    <p className="mt-1 text-xs text-gray-400">
+                    <p className="mt-1 text-xs text-white/60">
                       {isEditMode
                         ? "Keep the current image or choose a new one to replace it."
                         : "Upload an image from your device or capture a fresh photo."}
@@ -825,13 +825,13 @@ function InventoryUploadModal({
                       <button
                         type="button"
                         onClick={handleRemoveNewImage}
-                        className="w-full rounded-2xl border border-white/10 px-4 py-3 text-sm font-medium text-gray-300 transition hover:border-white/20 hover:text-white"
+                        className="w-full rounded-2xl border border-white/10 px-4 py-3 text-sm font-medium text-white/70 transition hover:border-white/20 hover:text-white"
                       >
                         Keep current image instead
                       </button>
                     )}
 
-                    <p className="text-xs leading-5 text-gray-500">
+                    <p className="text-xs leading-5 text-white/45">
                       A clear close-up on a plain background works best for
                       reviewing your collection later.
                     </p>
@@ -853,7 +853,7 @@ function InventoryUploadModal({
                               ? imageFile.name
                               : initialData?.name || "Current gem image"}
                           </p>
-                          <p className="mt-1 text-xs text-gray-400">
+                          <p className="mt-1 text-xs text-white/60">
                             {imageFile
                               ? isEditMode
                                 ? "New image selected"
@@ -865,7 +865,7 @@ function InventoryUploadModal({
                         </div>
                       </div>
                     ) : (
-                      <div className="flex aspect-[4/3] items-center justify-center px-6 text-center text-sm text-gray-500 sm:aspect-square">
+                      <div className="flex aspect-[4/3] items-center justify-center px-6 text-center text-sm text-white/45 sm:aspect-square">
                         {isEditMode
                           ? "No saved image found"
                           : "No image selected yet"}
@@ -878,7 +878,7 @@ function InventoryUploadModal({
                   <h3 className="text-sm font-semibold text-white">
                     Quick check
                   </h3>
-                  <div className="mt-3 space-y-2 text-sm text-gray-400">
+                  <div className="mt-3 space-y-2 text-sm text-white/60">
                     <p>• Name and photo are the most important fields.</p>
                     <p>• Sale price is required only if the gem is listed publicly.</p>
                     <p>• Sold items should not stay listed for sale.</p>
@@ -895,7 +895,7 @@ function InventoryUploadModal({
                 type="button"
                 onClick={onClose}
                 disabled={saving}
-                className="rounded-xl border border-white/10 px-5 py-3 text-sm font-medium text-gray-300 transition hover:border-white/20 hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+                className="rounded-xl border border-white/10 px-5 py-3 text-sm font-medium text-white/70 transition hover:border-white/20 hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
               >
                 Cancel
               </button>

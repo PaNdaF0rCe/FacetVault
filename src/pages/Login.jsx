@@ -91,7 +91,7 @@ function Login() {
               Welcome back
             </h1>
             <div className="mx-auto mt-3 h-px w-10 bg-gradient-to-r from-transparent via-amber-300/55 to-transparent" />
-            <p className="mt-3 text-[13.5px] leading-relaxed text-slate-400">
+            <p className="mt-3 text-[13.5px] leading-relaxed text-white/60">
               Sign in to continue.
             </p>
           </div>
@@ -132,7 +132,7 @@ function Login() {
 
           <div className="my-5 flex items-center gap-3 sm:my-6">
             <div className="h-px flex-1 bg-white/10" />
-            <span className="text-[10px] uppercase tracking-[0.24em] text-slate-500">
+            <span className="text-[10px] uppercase tracking-[0.24em] text-white/45">
               or
             </span>
             <div className="h-px flex-1 bg-white/10" />
@@ -147,7 +147,7 @@ function Login() {
             {submitting ? "Opening Google..." : "Continue with Google"}
           </button>
 
-          <p className="mt-5 text-center text-sm text-slate-400 sm:mt-6">
+          <p className="mt-5 text-center text-sm text-white/60 sm:mt-6">
             Don&apos;t have an account?{" "}
             <Link
               to="/signup"

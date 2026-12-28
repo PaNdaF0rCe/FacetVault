@@ -558,7 +558,7 @@ function AdminStoneDetailPage() {
                   type="button"
                   onClick={handleToggleSold}
                   disabled={isDeleting || isTogglingSold}
-                  className="w-full rounded-2xl bg-amber-500 px-4 py-3 text-sm font-semibold text-slate-950 transition hover:bg-amber-400 disabled:opacity-50"
+                  className="w-full rounded-2xl bg-amber-500 px-4 py-3 text-sm font-semibold text-obsidian-900 transition hover:bg-amber-400 disabled:opacity-50"
                 >
                   {isTogglingSold ? "Updating..." : "Mark Available"}
                 </button>
