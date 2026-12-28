@@ -1,13 +1,9 @@
 /**
  * Vercel Cron — bot wake-up ping
  *
- * Fires 5 minutes before the scheduled post time to prevent
- * Render cold-start delays:
- *   Weekdays  → 6:55 PM LKA (1:25 PM UTC)
- *   Weekends  → 6:25 PM LKA (12:55 PM UTC)
- *
- * Just hits the bot's health endpoint so Render spins it up
- * in time for the actual post.
+ * Runs at 7:00 PM LKA (13:30 UTC), after both post times. The free Render
+ * instance sleeps between requests and loses its timers; on waking, the bot
+ * publishes any approved draft that is due.
  */
 export default async function handler(req, res) {
   if (req.method !== "GET") {

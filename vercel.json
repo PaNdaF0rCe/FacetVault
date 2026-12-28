@@ -20,7 +20,7 @@
     },
     {
       "path": "/api/wake-bot",
-      "schedule": "55 12 * * *"
+      "schedule": "30 13 * * *"
     }
   ]
 }
