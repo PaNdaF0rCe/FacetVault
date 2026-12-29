@@ -2,7 +2,7 @@ import { Outlet, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { MessageCircle } from "lucide-react";
 import { WHATSAPP_NUMBER } from "../config/appConfig";
 
@@ -52,7 +52,17 @@ function Layout() {
           onAnimationComplete={() => setIsAnimating(false)}
           className={`flex-1 pb-20 lg:pb-0 ${isAnimating ? "pointer-events-none" : ""}`}
         >
-          <Outlet />
+          {/* Keeps a lazy page load from swapping out the whole layout, which
+              froze the fade-in at opacity 0 (blank admin pages on direct load). */}
+          <Suspense
+            fallback={
+              <div className="flex min-h-[60vh] items-center justify-center">
+                <div className="lux-spinner" aria-label="Loading" />
+              </div>
+            }
+          >
+            <Outlet />
+          </Suspense>
         </motion.main>
       </AnimatePresence>
 
