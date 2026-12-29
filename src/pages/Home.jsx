@@ -208,7 +208,7 @@ function StarPicker({ value, onChange }) {
 
 const REVIEW_CHAR_LIMIT = 400;
 
-function ReviewForm({ onSubmitted }) {
+function ReviewForm() {
   const [rating, setRating] = useState(0);
   const [text, setText] = useState("");
   const [name, setName] = useState("");
@@ -227,7 +227,6 @@ function ReviewForm({ onSubmitted }) {
     try {
       await submitReview({ rating, text, name, location, anonymous });
       setDone(true);
-      onSubmitted?.();
     } catch {
       setError("Something went wrong. Please try again.");
     } finally {
@@ -242,7 +241,7 @@ function ReviewForm({ onSubmitted }) {
           <Star size={20} className="fill-emerald-300 text-emerald-300" />
         </div>
         <p className="text-[15px] font-semibold text-white">Thank you for your review!</p>
-        <p className="fv-body-sm">It's now live on the site.</p>
+        <p className="fv-body-sm">It will appear here once we've approved it.</p>
       </div>
     );
   }
@@ -291,6 +290,7 @@ function ReviewForm({ onSubmitted }) {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Priya M."
+              maxLength={60}
               className="w-full rounded-2xl border border-white/8 bg-[#0D1B2A] px-4 py-2.5 text-[14px] text-white placeholder:text-white/25 outline-none transition focus:border-amber-300/30 focus:shadow-[0_0_0_3px_rgba(201,154,71,0.06)]"
             />
           </div>
@@ -301,6 +301,7 @@ function ReviewForm({ onSubmitted }) {
               value={location}
               onChange={(e) => setLocation(e.target.value)}
               placeholder="e.g. Colombo"
+              maxLength={60}
               className="w-full rounded-2xl border border-white/8 bg-[#0D1B2A] px-4 py-2.5 text-[14px] text-white placeholder:text-white/25 outline-none transition focus:border-amber-300/30 focus:shadow-[0_0_0_3px_rgba(201,154,71,0.06)]"
             />
           </div>
@@ -394,7 +395,7 @@ function ReviewsSection() {
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             className="mb-8 max-w-xl"
           >
-            <ReviewForm onSubmitted={() => { load(); setShowForm(false); }} />
+            <ReviewForm />
           </motion.div>
         )}
 
