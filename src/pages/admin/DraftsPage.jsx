@@ -2,7 +2,7 @@ import { useEffect, useState, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   collection, query, where, orderBy, onSnapshot,
-  doc, updateDoc, serverTimestamp,
+  doc, updateDoc, serverTimestamp, writeBatch,
 } from "firebase/firestore";
 import { ref as storageRef, uploadBytes, getDownloadURL } from "firebase/storage";
 import { db, storage } from "../../lib/firebase/config";
@@ -13,6 +13,7 @@ import {
   AlertTriangle, RotateCcw,
 } from "lucide-react";
 import { FaInstagram, FaFacebook } from "react-icons/fa";
+import { CalendarPanel, CampaignPanel, ResultsPanel } from "../../components/admin/MarketingPanels";
 
 // ── helpers ──────────────────────────────────────────────────────────────────
 
@@ -29,7 +30,7 @@ function formatScheduled(ts) {
   const now = new Date();
   if (d <= now) return "post immediately on approval";
   return d.toLocaleString("en-LK", {
-    weekday: "short", hour: "2-digit", minute: "2-digit",
+    weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit",
     timeZone: "Asia/Colombo",
   });
 }
@@ -165,6 +166,32 @@ function DraftCard({ draft, onApprove, onReject, showToast }) {
       setRebuildingImage(false);
     }
   }, [draft.brandedImageUrl, rebuildingImage]);
+
+  const saveApproved = async (fields, message) => {
+    try {
+      await updateDoc(doc(db, "marketingDrafts", draft.id), { ...fields, updatedAt: serverTimestamp() });
+      showToast?.(message);
+    } catch {
+      showToast?.("Could not save the change", "error");
+    }
+  };
+
+  const handleCaption = (value) => {
+    setCaptionEn(value);
+    if (isApproved) saveApproved({ captionEn: value }, "Caption saved");
+  };
+
+  // Saved on leaving the field: while typing, a half-entered date is in the past.
+  const handleReschedule = () => {
+    const when = lkaInputToUtc(customTime);
+    if (!when || customTime === tsToLkaInput(draft.scheduledPostTime)) return;
+    if (when <= new Date()) {
+      setCustomTime(tsToLkaInput(draft.scheduledPostTime));
+      showToast?.("Pick a time in the future, or use Post Now", "info");
+      return;
+    }
+    saveApproved({ scheduledPostTime: when, alreadyPastOptimal: false }, "New time saved");
+  };
 
   const handleApprove = async () => {
     setActing("approve");
@@ -532,6 +559,16 @@ function DraftCard({ draft, onApprove, onReject, showToast }) {
             <p className="text-[11px] text-emerald-200/70">
               {isPublishing ? "Posting now…" : `Scheduled · ${formatScheduled(draft.scheduledPostTime)}`}
             </p>
+            {isApproved && (
+              <input
+                type="datetime-local"
+                aria-label="Change post time"
+                value={customTime}
+                onChange={(e) => setCustomTime(e.target.value)}
+                onBlur={handleReschedule}
+                className="ml-auto min-w-0 bg-transparent text-[11px] text-white/60 outline-none [color-scheme:dark]"
+              />
+            )}
           </div>
         ) : (
           <div className="flex items-center gap-2 rounded-xl border border-white/6 bg-white/3 px-3 py-2">
@@ -569,7 +606,7 @@ function DraftCard({ draft, onApprove, onReject, showToast }) {
             <EditableCaption
               label="Caption · English"
               value={captionEn}
-              onChange={setCaptionEn}
+              onChange={handleCaption}
             />
             {draft.hashtags && (
               <div>
@@ -702,6 +739,9 @@ export default function DraftsPage() {
   const [selectedType, setSelectedType] = useState("auto");
   const [suggestion, setSuggestion] = useState("");
   const [toast, setToast] = useState(null);
+  const [tab, setTab] = useState("drafts");
+  const [campaignDrafts, setCampaignDrafts] = useState([]);
+  const [posted, setPosted] = useState([]);
 
   // Refs used inside Firestore callbacks to avoid stale closures
   const generatingRef = useRef(false);
@@ -838,6 +878,61 @@ export default function DraftsPage() {
     return unsub;
   }, []);
 
+  // Campaign and results data, only while their tab is open
+  useEffect(() => {
+    if (tab !== "campaigns" && tab !== "results") return undefined;
+    const filter = tab === "campaigns" ? where("campaignId", ">", "") : where("status", "==", "posted");
+    return onSnapshot(
+      query(collection(db, "marketingDrafts"), filter),
+      (snap) => (tab === "campaigns" ? setCampaignDrafts : setPosted)(snap.docs.map((d) => ({ id: d.id, ...d.data() }))),
+      () => showToast("Could not load this tab", "error"),
+    );
+  }, [tab]);
+
+  const botPost = async (path, body) => {
+    try {
+      const res = await fetch(botUrl(path), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body || {}),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        showToast(data.error || `Bot error (${res.status})`, "error");
+        return null;
+      }
+      return data;
+    } catch {
+      showToast("Could not reach the bot. It may be waking up, so try again in a minute", "error");
+      return null;
+    }
+  };
+
+  const planCampaign = async (form) => {
+    const data = await botPost("/campaign", form);
+    if (data) showToast(`Writing ${data.posts} posts. They appear in the calendar one by one`, "info");
+    return !!data;
+  };
+
+  const cancelCampaign = async (campaign, open) => {
+    if (!window.confirm(`Cancel ${open.length} unposted posts in "${campaign.name}"?`)) return;
+    const batch = writeBatch(db);
+    open.forEach((d) => batch.update(doc(db, "marketingDrafts", d.id), { status: "rejected", updatedAt: serverTimestamp() }));
+    try {
+      await batch.commit();
+      showToast("Campaign posts cancelled");
+    } catch {
+      showToast("Could not cancel the posts", "error");
+    }
+  };
+
+  const copyText = (text) => navigator.clipboard.writeText(text).then(() => showToast("Copied"));
+
+  const refreshResults = async () => {
+    const data = await botPost("/collect-results");
+    if (data) showToast(`Updated ${data.updated} posts`);
+  };
+
   // Foreground notification toast — reads from data field (data-only FCM messages)
   useEffect(() => {
     const unsub = onForegroundMessage((payload) => {
@@ -872,6 +967,13 @@ export default function DraftsPage() {
     showToast("Draft rejected");
   }, []);
 
+  const endOfToday = new Date(`${new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Colombo" })}T23:59:59+05:30`);
+  const current = drafts.filter((d) => !(d.campaignId && d.status === "approved" && d.scheduledPostTime?.toDate?.() > endOfToday));
+
+  const renderCard = (draft) => (
+    <DraftCard key={draft.id} draft={draft} onApprove={handleApprove} onReject={handleReject} showToast={showToast} />
+  );
+
   return (
     <div className="min-h-screen bg-obsidian-900 px-4 py-8 sm:px-6 lg:px-10">
       {/* header */}
@@ -879,10 +981,10 @@ export default function DraftsPage() {
         <div>
           <p className="text-[10px] uppercase tracking-[0.34em] text-amber-300/60">FacetVault · Content</p>
           <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-            Draft Approvals
+            Marketing
           </h1>
           <p className="mt-1.5 text-sm text-white/36">
-            Review and approve posts before they go live.
+            Posts and stories go out automatically. Edit or cancel them here.
           </p>
         </div>
 
@@ -940,14 +1042,34 @@ export default function DraftsPage() {
         )}
       </AnimatePresence>
 
+      <div className="mb-6 flex gap-2 overflow-x-auto">
+        {[["drafts", "Drafts"], ["calendar", "Calendar"], ["campaigns", "Campaigns"], ["results", "Results"]].map(([key, label]) => (
+          <button
+            key={key}
+            type="button"
+            aria-pressed={tab === key}
+            onClick={() => setTab(key)}
+            className={`shrink-0 rounded-xl border px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] transition ${
+              tab === key ? "border-amber-300/50 bg-amber-300/12 text-amber-200" : "border-white/10 text-white/45 hover:text-white/70"
+            }`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
+      {tab === "calendar" && <CalendarPanel drafts={drafts} typeLabels={POST_TYPE_LABELS} renderCard={renderCard} />}
+      {tab === "campaigns" && <CampaignPanel drafts={campaignDrafts} onPlan={planCampaign} onCancel={cancelCampaign} onCopy={copyText} />}
+      {tab === "results" && <ResultsPanel posted={posted} typeLabels={POST_TYPE_LABELS} onRefresh={refreshResults} />}
+
       {/* content */}
-      {loading && (
+      {tab === "drafts" && loading && (
         <div className="flex h-48 items-center justify-center">
           <div className="h-7 w-7 rounded-full border-2 border-amber-300/30 border-t-amber-300 animate-spin" />
         </div>
       )}
 
-      {!loading && drafts.length === 0 && (
+      {tab === "drafts" && !loading && current.length === 0 && (
         <div className="flex flex-col items-center justify-center rounded-3xl border border-amber-300/20 bg-amber-300/5 text-center px-6 py-12">
           <div className="mb-3 text-4xl text-amber-300/40">◇</div>
           <p className="text-sm font-semibold text-white/70">No drafts pending</p>
@@ -964,17 +1086,9 @@ export default function DraftsPage() {
         </div>
       )}
 
-      {!loading && drafts.length > 0 && (
+      {tab === "drafts" && !loading && current.length > 0 && (
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {drafts.map((draft) => (
-            <DraftCard
-              key={draft.id}
-              draft={draft}
-              onApprove={handleApprove}
-              onReject={handleReject}
-              showToast={showToast}
-            />
-          ))}
+          {current.map(renderCard)}
         </div>
       )}
     </div>

@@ -491,7 +491,7 @@ function AdminNav() {
             ))}
             <DesktopNavLink to="/admin" label="Admin" currentPath={location.pathname} index={navLinks.length} />
             <DesktopNavLink to="/admin/leads" label="Leads" currentPath={location.pathname} index={navLinks.length + 1} />
-            <DesktopNavLink to="/admin/drafts" label="Drafts" currentPath={location.pathname} index={navLinks.length + 2} />
+            <DesktopNavLink to="/admin/drafts" label="Marketing" currentPath={location.pathname} index={navLinks.length + 2} />
             <motion.button
               type="button"
               onClick={notifStatus !== "pending" ? enableNotifications : undefined}
@@ -559,7 +559,7 @@ function AdminNav() {
                 ))}
                 <MobileMenuButton label="Admin" active={location.pathname === "/admin"} index={navLinks.length} onClick={() => handleMobileNavigate("/admin")} />
                 <MobileMenuButton label="Leads" active={location.pathname.startsWith("/admin/leads")} index={navLinks.length + 1} onClick={() => handleMobileNavigate("/admin/leads")} />
-                <MobileMenuButton label="Drafts" active={location.pathname.startsWith("/admin/drafts")} index={navLinks.length + 2} onClick={() => handleMobileNavigate("/admin/drafts")} />
+                <MobileMenuButton label="Marketing" active={location.pathname.startsWith("/admin/drafts")} index={navLinks.length + 2} onClick={() => handleMobileNavigate("/admin/drafts")} />
                 <MobileMenuButton label={wishlistCount > 0 ? `Wishlist (${wishlistCount})` : "Wishlist"} active={location.pathname === "/wishlist"} index={navLinks.length + 3} onClick={() => handleMobileNavigate("/wishlist")} />
                 <motion.button type="button" onClick={notifStatus !== "pending" ? enableNotifications : undefined} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 10 }} transition={{ duration: 0.28, delay: 0.06 + (navLinks.length + 4) * 0.05 }}
                   className={`flex items-center gap-2 text-sm uppercase tracking-[0.2em] transition-colors ${notifStatus === "granted" ? "text-emerald-400" : notifStatus === "pending" ? "animate-pulse text-amber-300/50" : "text-white/40 hover:text-amber-200"}`}>
