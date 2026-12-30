@@ -5,6 +5,7 @@ import { Heart } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { getPublicSaleInventory } from "../lib/firebase/inventory-operations";
 import { useWishlist } from "../hooks/useWishlist";
+import { cdn } from "../lib/cdnImage";
 
 function WishCard({ item, onRemove }) {
   const isSold = item?.isSold === true;
@@ -17,7 +18,7 @@ function WishCard({ item, onRemove }) {
         <div className="relative aspect-[4/3] overflow-hidden bg-[#112338]">
           {imgSrc ? (
             <img
-              src={imgSrc}
+              src={cdn(imgSrc, 600)}
               alt={item.name || "Gemstone"}
               className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.02]"
               loading="lazy"

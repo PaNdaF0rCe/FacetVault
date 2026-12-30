@@ -11,6 +11,7 @@ import { WHATSAPP_NUMBER } from "../config/appConfig";
 import { getPublicSaleInventory } from "../lib/firebase/inventory-operations";
 import { submitReview, getApprovedReviews } from "../lib/firebase/reviews";
 import InventoryItemCard from "../components/InventoryItemCard";
+import { cdn } from "../lib/cdnImage";
 
 const WA_GENERAL   = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hi FacetVault, I'm looking for a natural gemstone. Can you help me choose?")}`;
 const WA_JEWELRY   = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hi FacetVault, I'm interested in turning a gemstone into custom jewelry. Can you guide me?")}`;
@@ -538,7 +539,7 @@ function Home() {
                           className={`overflow-hidden rounded-2xl border border-white/8 bg-white/[0.03] ${i === 0 ? "col-span-2 aspect-[16/9]" : "aspect-square"}`}
                         >
                           <img
-                            src={stone.thumbnailUrl || stone.imageUrl}
+                            src={cdn(stone.thumbnailUrl || stone.imageUrl, 600)}
                             alt={stone.name || "Natural gemstone"}
                             className="h-full w-full object-cover"
                           />

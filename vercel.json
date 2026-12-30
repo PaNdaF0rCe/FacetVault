@@ -1,4 +1,22 @@
 {
+  "images": {
+    "sizes": [600, 1000, 1600],
+    "qualities": [80],
+    "formats": ["image/webp"],
+    "minimumCacheTTL": 31536000,
+    "remotePatterns": [
+      {
+        "protocol": "https",
+        "hostname": "firebasestorage.googleapis.com",
+        "pathname": "^/v0/b/gfacetvault\\.firebasestorage\\.app/o/.*$"
+      },
+      {
+        "protocol": "https",
+        "hostname": "storage.googleapis.com",
+        "pathname": "^/gfacetvault\\.firebasestorage\\.app/.*$"
+      }
+    ]
+  },
   "rewrites": [
     {
       "source": "/__/auth/:path*",

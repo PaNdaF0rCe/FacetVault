@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { cdn } from "../lib/cdnImage";
 
 function formatCarat(value) {
   if (value === null || value === undefined || value === "") return null;
@@ -41,7 +42,7 @@ function DetailPill({ children }) {
 
 function CardImage({ item }) {
   const [loaded, setLoaded] = useState(false);
-  const src = item.thumbnailUrl || item.mediumUrl || item.imageUrl;
+  const src = cdn(item.thumbnailUrl || item.mediumUrl || item.imageUrl, 600);
 
   if (!src) {
     return (
@@ -52,9 +53,9 @@ function CardImage({ item }) {
   }
 
   const candidates = [
-    item.thumbnailUrl ? `${item.thumbnailUrl} 600w` : null,
-    item.mediumUrl    ? `${item.mediumUrl} 1000w`    : null,
-    item.imageUrl     ? `${item.imageUrl} 1600w`     : null,
+    item.thumbnailUrl ? `${cdn(item.thumbnailUrl, 600)} 600w` : null,
+    item.mediumUrl    ? `${cdn(item.mediumUrl, 1000)} 1000w`    : null,
+    item.imageUrl     ? `${cdn(item.imageUrl, 1600)} 1600w`     : null,
   ].filter(Boolean);
   const srcSet = candidates.length > 1 ? candidates.join(", ") : undefined;
 

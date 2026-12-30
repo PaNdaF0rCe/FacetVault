@@ -8,6 +8,7 @@ import { WHATSAPP_NUMBER } from "../config/appConfig";
 import { getActiveCampaign, applyDiscount } from "../lib/services/holidayCampaign";
 import { useWishlist } from "../hooks/useWishlist";
 import { useRecentlyViewed } from "../hooks/useRecentlyViewed";
+import { cdn } from "../lib/cdnImage";
 
 // Stone-type keyword → Learn page article title mapping
 const LEARN_LINKS = {
@@ -88,16 +89,16 @@ function RelatedCard({ stone, campaign }) {
           const relSrc =
             stone.mediumUrl || stone.thumbnailUrl || stone.imageUrl;
           const relCandidates = [
-            stone.thumbnailUrl ? `${stone.thumbnailUrl} 600w` : null,
-            stone.mediumUrl ? `${stone.mediumUrl} 1000w` : null,
-            stone.imageUrl ? `${stone.imageUrl} 1600w` : null,
+            stone.thumbnailUrl ? `${cdn(stone.thumbnailUrl, 600)} 600w` : null,
+            stone.mediumUrl ? `${cdn(stone.mediumUrl, 1000)} 1000w` : null,
+            stone.imageUrl ? `${cdn(stone.imageUrl, 1600)} 1600w` : null,
           ].filter(Boolean);
           const relSrcSet =
             relCandidates.length > 1 ? relCandidates.join(", ") : undefined;
 
           return (
             <img
-              src={relSrc}
+              src={cdn(relSrc, 1000)}
               srcSet={relSrcSet}
               sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw"
               alt={stone.name || stone.stoneType || "Gemstone"}
@@ -384,7 +385,7 @@ export default function StoneDetail() {
                 stone.imageUrl || stone.mediumUrl || stone.thumbnailUrl,
                 ...(Array.isArray(stone.imageUrls) ? stone.imageUrls : []),
               ].filter(Boolean).filter((v, i, arr) => arr.indexOf(v) === i);
-              return allImages[activeImg] || allImages[0];
+              return cdn(allImages[activeImg] || allImages[0], 1600);
             })()}
             alt={stone.name || stone.stoneType || "Gemstone"}
             className="max-h-[90vh] max-w-full rounded-2xl object-contain shadow-2xl"
@@ -445,7 +446,7 @@ export default function StoneDetail() {
               <div>
                 <div className="relative overflow-hidden rounded-[32px] border border-white/8 bg-[#112338] shadow-[0_22px_50px_rgba(0,0,0,0.18)]">
                   <img
-                    src={currentSrc}
+                    src={cdn(currentSrc, 1600)}
                     sizes="(max-width: 1024px) 100vw, 56vw"
                     alt={stone.name || stone.stoneType || "Gemstone"}
                     className="h-full w-full cursor-zoom-in object-cover"
@@ -488,7 +489,7 @@ export default function StoneDetail() {
                         }`}
                       >
                         <img
-                          src={src}
+                          src={cdn(src, 600)}
                           alt={`View ${i + 1}`}
                           className="h-full w-full object-cover"
                           loading="lazy"
@@ -752,7 +753,7 @@ export default function StoneDetail() {
                       <div className="overflow-hidden rounded-[16px] border border-white/8 bg-[#112338] aspect-square">
                         {imgSrc ? (
                           <img
-                            src={imgSrc}
+                            src={cdn(imgSrc, 600)}
                             alt={item.name || "Stone"}
                             className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
                             loading="lazy"

@@ -13,6 +13,7 @@ import {
 import { useWishlist } from "../hooks/useWishlist";
 import { getActiveCampaign, applyDiscount } from "../lib/services/holidayCampaign";
 import { WHATSAPP_NUMBER } from "../config/appConfig";
+import { cdn } from "../lib/cdnImage";
 
 const PRICE_THRESHOLD = 15000;
 const NEW_DAYS = 7;
@@ -107,19 +108,19 @@ function getPrimaryBadge(item) {
   return null;
 }
 
-function MarketplaceMedia({ item }) {
+function MarketplaceMedia({ item, priority }) {
   const [imgLoaded, setImgLoaded] = useState(false);
   const [showVideo, setShowVideo] = useState(false);
   const containerRef = useRef(null);
   const videoRef = useRef(null);
 
-  const imageSrc = item.thumbnailUrl || item.mediumUrl || item.imageUrl;
+  const imageSrc = cdn(item.thumbnailUrl || item.mediumUrl || item.imageUrl, 600);
   const videoUrl = item.videoUrl || null;
 
   const candidates = [
-    item.thumbnailUrl ? `${item.thumbnailUrl} 600w` : null,
-    item.mediumUrl ? `${item.mediumUrl} 1000w` : null,
-    item.imageUrl ? `${item.imageUrl} 1600w` : null,
+    item.thumbnailUrl ? `${cdn(item.thumbnailUrl, 600)} 600w` : null,
+    item.mediumUrl ? `${cdn(item.mediumUrl, 1000)} 1000w` : null,
+    item.imageUrl ? `${cdn(item.imageUrl, 1600)} 1600w` : null,
   ].filter(Boolean);
   const srcSet = candidates.length > 1 ? candidates.join(", ") : undefined;
 
@@ -190,7 +191,8 @@ function MarketplaceMedia({ item }) {
           className={`absolute inset-0 h-full w-full object-cover transition-[transform,opacity] duration-500 [@media(hover:hover)]:group-hover:scale-[1.018] ${
             imgLoaded ? "opacity-100" : "opacity-0"
           } ${showVideo ? "opacity-0" : ""}`}
-          loading="lazy"
+          loading={priority ? "eager" : "lazy"}
+          fetchpriority={priority ? "high" : undefined}
           decoding="async"
           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, (max-width: 1536px) 25vw, 20vw"
           onLoad={() => setImgLoaded(true)}
@@ -215,7 +217,7 @@ function MarketplaceMedia({ item }) {
   );
 }
 
-function MarketplaceCard({ item, rates, currency, campaign, isWishlisted, onToggleWishlist }) {
+function MarketplaceCard({ item, rates, currency, campaign, isWishlisted, onToggleWishlist, priority }) {
   const isSold = item?.isSold === true;
   const rawPrice = Number(item?.salePrice ?? item?.pricePaid);
   const salePrice = campaign && !isSold && !Number.isNaN(rawPrice) && rawPrice > 0
@@ -282,7 +284,7 @@ function MarketplaceCard({ item, rates, currency, campaign, isWishlisted, onTogg
     <article className="lux-card-elevated group flex h-full flex-col overflow-hidden">
       <Link to={`/stone/${item.id}`} className="block">
         <div className="relative aspect-square w-full overflow-hidden bg-[#112338]">
-          <MarketplaceMedia item={item} />
+          <MarketplaceMedia item={item} priority={priority} />
 
           <div className="absolute right-2.5 top-2.5 flex flex-col items-end gap-1.5">
             {item?.isSold ? (
@@ -785,9 +787,10 @@ function Marketplace() {
             </div>
 
             <div className="grid grid-cols-2 items-stretch gap-3.5 sm:gap-4 md:grid-cols-2 xl:grid-cols-4 2xl:gap-5">
-              {filteredItems.map((item) => (
+              {filteredItems.map((item, index) => (
                 <MarketplaceCard
                   key={item.id}
+                  priority={index < 4}
                   item={item}
                   rates={rates}
                   currency={currency}
