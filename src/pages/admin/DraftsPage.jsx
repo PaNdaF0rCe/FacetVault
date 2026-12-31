@@ -60,12 +60,13 @@ const POST_TYPE_LABELS = {
   quiz:               "Gem Quiz",
   mystery:            "Mystery Stone",
   spot_the_inclusion: "Spot the Inclusion",
+  knowledge:          "Knowledge Slides",
 };
 
 // All stone post types use portrait 4:5 ratio
-const PORTRAIT_TYPES = new Set(["feature", "mystery", "stone_to_jewelry", "birthstone", "origin", "spot_the_inclusion"]);
-// Only feature (Monday) uses the AI pipeline with layout variants
-const LAYOUT_SELECTOR_TYPES = new Set(["feature"]);
+const PORTRAIT_TYPES = new Set(["feature", "mystery", "stone_to_jewelry", "birthstone", "origin", "spot_the_inclusion", "knowledge"]);
+// The old AI layout variants would replace the current post design, so none offer them.
+const LAYOUT_SELECTOR_TYPES = new Set();
 
 // ── editable caption field ────────────────────────────────────────────────────
 
@@ -723,13 +724,14 @@ function DraftCard({ draft, onApprove, onReject, showToast }) {
 
 const TRIGGERABLE_TYPES = [
   { value: "auto",              label: "Auto (today's type)" },
-  { value: "feature",           label: "Mon · Feature Stone" },
+  { value: "knowledge",         label: "Sun/Mon/Wed/Thu · Knowledge slides" },
   { value: "stone_to_jewelry",  label: "Tue · Stone → Jewelry" },
-  { value: "origin",            label: "Wed · Origin Story" },
-  { value: "birthstone",        label: "Thu · Birthstone Gift" },
   { value: "quiz",              label: "Fri · Gem Quiz" },
-  { value: "mystery",           label: "Sat · Mystery Stone" },
-  { value: "spot_the_inclusion",label: "Sun · Spot the Inclusion" },
+  { value: "feature",           label: "Sat · Feature Stone" },
+  { value: "origin",            label: "Origin Story" },
+  { value: "birthstone",        label: "Birthstone Gift" },
+  { value: "mystery",           label: "Mystery Stone" },
+  { value: "spot_the_inclusion",label: "Spot the Inclusion" },
 ];
 
 export default function DraftsPage() {
