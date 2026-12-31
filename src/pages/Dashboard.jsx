@@ -4,6 +4,7 @@ import { useAuth } from "../contexts/AuthContext";
 import FilterBar from "../components/FilterBar";
 import InventoryItemCard from "../components/InventoryItemCard";
 import Toast from "../components/Toast";
+import InvoiceMoney from "../components/admin/InvoiceMoney";
 import PendingReviews from "../components/admin/PendingReviews";
 import { getFilteredInventory } from "../lib/firebase/inventory-operations";
 import { collection, query, where, getDocs } from "firebase/firestore";
@@ -463,6 +464,8 @@ function Dashboard() {
           unrepliedLeads={unrepliedLeads}
           navigate={navigate}
         />
+
+        <InvoiceMoney />
 
         <PendingReviews />
 

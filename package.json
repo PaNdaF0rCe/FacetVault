@@ -8,6 +8,7 @@
     "generate:sitemap": "node scripts/generate-sitemap.mjs",
     "build": "npm run generate:sitemap && vite build",
     "lint": "eslint .",
+    "test": "node --test src/lib/invoice-totals.test.js",
     "preview": "vite preview",
     "convert:images:webp": "node scripts/convert-images-to-webp.mjs",
     "convert:images:webp:dry": "node scripts/convert-images-to-webp.mjs --dry-run",

@@ -65,7 +65,7 @@ export async function createInvoiceFromSale(saleItems, checkoutData = {}) {
   const { buyerName = "" } = checkoutData;
 
   const today = new Date();
-  const dateStr = today.toISOString().split("T")[0]; // YYYY-MM-DD
+  const dateStr = today.toLocaleDateString("en-CA"); // YYYY-MM-DD, local (UTC is still yesterday until 5:30 AM here)
 
   // One draft ID per checkout — not derived from any single stone.
   const invoiceNumber = `DRAFT-FV-${randomDraftSuffix()}`;
