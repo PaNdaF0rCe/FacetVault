@@ -3,7 +3,7 @@ import { collection, getDocs, query, where } from "firebase/firestore";
 import { auth, db } from "../../lib/firebase/config";
 import { summarizeInvoices } from "../../lib/invoice-totals";
 
-const INVOICE_APP = "https://facetvault-invoice-app.vercel.app";
+const INVOICE_APP = "https://invoices.ambrix.dev";
 const AMBRIX = "https://ambrix-growth.onrender.com/money";
 
 const money = (amount) => `Rs. ${amount.toLocaleString("en-LK", { maximumFractionDigits: 2 })}`;
